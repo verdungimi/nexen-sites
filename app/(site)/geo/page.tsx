@@ -86,7 +86,7 @@ export default function GeoPage() {
       <Section aria-labelledby="miert-cim">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <SectionHeading id="miert-cim" title="Miért számít ez egy kisvállalkozásnak?" />
+            <SectionHeading id="miert-cim" title="Miért számít ez a te cégednek?" />
           </div>
           <div className="space-y-5 text-lg leading-relaxed lg:col-span-6 lg:col-start-7">
             <p>
@@ -109,10 +109,7 @@ export default function GeoPage() {
       </Section>
 
       <Section tone="navy" aria-labelledby="mit-kapsz-geo-cim">
-        <SectionHeading id="mit-kapsz-geo-cim" title="Mit kapsz a GEO-ban?" lead="Hat dolog, amit a weboldaladon és körülötte elvégzünk." onNavy />
-        <div className="mt-8 sm:mt-12">
-          <Statements items={GEO_ITEMS} />
-        </div>
+        <Statements id="mit-kapsz-geo-cim" title="Mit kapsz a GEO-ban?" lead="Hat dolog, amit a weboldaladon és körülötte elvégzünk." items={GEO_ITEMS} />
       </Section>
 
       <Section tone="mist" aria-labelledby="igy-epul-cim">

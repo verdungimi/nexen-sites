@@ -78,11 +78,7 @@ export default function ContactPage() {
               <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="link">
                 Facebookon
               </a>{" "}
-              is. Ha inkább időpontot egyeztetnél,{" "}
-              <a href="/book" className="link">
-                foglalj online konzultációt
-              </a>
-              .
+              is.
             </p>
           </div>
 

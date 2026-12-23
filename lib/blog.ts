@@ -170,7 +170,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <h2>Mit jelent a 3 munkanap, és mit nem?</h2>
 <p>A 3 munkanap az első működő, élő változatig tart. A javítási körök és az élesítés ezután jönnek, a te visszajelzéseid tempójában. Ha egy projekthez különleges funkció kell, például többnyelvűség vagy egy külső rendszerrel való összekötés, az ütemezést a konzultáción külön megbeszéljük.</p>
 
-<p>Ha szeretnéd tudni, hogyan nézne ki mindez a te cégednél, <a href="/book">foglalj konzultációt</a>. Előtte a teljes folyamatot is <a href="/folyamat">végignézheted</a>.</p>
+<p>Ha szeretnéd tudni, hogyan nézne ki mindez a te cégednél, <a href="/demo">kérd az ingyenes demót</a>. Előtte a teljes folyamatot is <a href="/folyamat">végignézheted</a>.</p>
 `,
   },
   {
@@ -212,7 +212,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <h2>Terjedelem és időzítés</h2>
 <p>Egy landing page kisebb terjedelmű, ezért kevesebb szöveget, egyeztetést és javítást igényel. Az első működő változatot mindkét esetben 3 munkanap alatt látod, a több oldalas weboldalnál viszont a konzultáción több döntést kell előre meghozni. Hogy nálad melyik éri meg jobban, azt az ügyfeleid döntési folyamata mondja meg, nem az oldalak száma.</p>
 
-<p>Ha nem vagy biztos benne, melyik illik a cégedhez, <a href="/book">beszéljük meg egy konzultáción</a>. A lehetséges terjedelmeket a <a href="/packages">szolgáltatásaink</a> között is áttekintheted.</p>
+<p>Ha nem vagy biztos benne, melyik illik a cégedhez, <a href="/kapcsolat">írd meg, és visszahívunk</a>. A lehetséges terjedelmeket a <a href="/packages">szolgáltatásaink</a> között is áttekintheted.</p>
 `,
   },
   {
@@ -257,7 +257,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <h2>Mennyi idő alatt látszik az eredmény?</h2>
 <p>A keresőoptimalizálás hosszú távú munka. A technikai alapokat és az átlátható szerkezetet az első naptól beépíthetjük, de a helyezések javulása hetekben és hónapokban mérhető, nem napokban. Ha valaki ennél gyorsabb, garantált eredményt ígér, érdemes megkérdezni, pontosan hogyan.</p>
 
-<p>Minden oldalt keresőbarát szerkezettel, gyors betöltéssel és alapszintű SEO-beállításokkal adunk át, és segítünk rendbe tenni a Google cégprofilodat. Ha szeretnéd átnézni, hol tart most az oldalad, <a href="/book">foglalj konzultációt</a>.</p>
+<p>Minden oldalt keresőbarát szerkezettel, gyors betöltéssel és alapszintű SEO-beállításokkal adunk át, és segítünk rendbe tenni a Google cégprofilodat. Ha szeretnéd átnézni, hol tart most az oldalad, <a href="/kapcsolat">írj nekünk</a>, és visszahívunk.</p>
 `,
   },
   {
@@ -311,7 +311,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 </ul>
 <p>Ha bármelyik nehézkes, ott most érdeklődőket veszítesz.</p>
 
-<p>Ha szeretnéd, a <a href="/book">konzultáción</a> közösen is átnézzük a mostani oldaladat telefonon.</p>
+<p>Ha szeretnéd, telefonon közösen is átnézzük a mostani oldaladat: <a href="/kapcsolat">hagyd meg a számod</a>, és hívunk.</p>
 `,
   },
   {
@@ -361,7 +361,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <h2>Hogyan adunk mi ajánlatot?</h2>
 <p>Árat nem táblázatból adunk, hanem a konzultáció után, írásos ajánlatban, mert egy bemutatkozó oldal és egy többoldalas céges weboldal terjedelme nagyon eltér. Az ajánlatban szerepel, mit kapsz, mikor, és hogyan fizetsz: megrendeléskor előleget, a végösszeg hátralévő részét pedig akkor, amikor az elkészült oldalt jóváhagytad. Két javítási kör minden esetben benne van.</p>
 
-<p>Ha szeretnél ilyen ajánlatot a saját cégedre, <a href="/book">foglalj konzultációt</a>.</p>
+<p>Ha szeretnél ilyen ajánlatot a saját cégedre, <a href="/demo">kérd az ingyenes demót</a>.</p>
 `,
   },
   {
@@ -403,7 +403,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <h2>Budapesti oldalhoz nem kell budapesti stúdió</h2>
 <p>Mi Kecskemétről dolgozunk, de a konzultáció online zajlik, így budapesti cégekkel ugyanúgy dolgozunk, mint az ország bármely más részéről érkezőkkel. A helyi piacot a konzultáción a te ügyfeleiden keresztül ismerjük meg: kik ők, mit keresnek, és mi alapján választanak.</p>
 
-<p>Budapesti cégként szeretnéd, hogy az oldalad kiemelkedjen a helyi versenyben? <a href="/book">Foglalj konzultációt</a>, és megnézzük, hol veszítesz most érdeklődőket.</p>
+<p>Budapesti cégként szeretnéd, hogy az oldalad kiemelkedjen a helyi versenyben? <a href="/demo">Kérd az ingyenes demót</a>, és nézd meg, milyen lehetne a te oldalad.</p>
 `,
   },
 ];

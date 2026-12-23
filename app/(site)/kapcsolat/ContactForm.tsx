@@ -81,7 +81,11 @@ export default function ContactForm() {
           <Check aria-hidden="true" strokeWidth={3} className="h-6 w-6" />
         </span>
         <h3 className="type-h3 mt-5 !text-[1.75rem]">Köszönjük, megkaptuk az üzeneted.</h3>
-        <p className="mt-3 text-muted">Egy munkanapon belül válaszolunk erre a címre: {values.email.trim()}</p>
+        <p className="mt-3 text-muted">
+          {values.phone.trim()
+            ? `Egy munkanapon belül visszahívunk ezen a számon: ${values.phone.trim()}`
+            : `Egy munkanapon belül válaszolunk erre a címre: ${values.email.trim()}`}
+        </p>
       </div>
     );
   }
@@ -116,7 +120,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="kapcsolat-phone" className="field-label">
-          Telefonszám <span className="font-normal text-muted">(nem kötelező)</span>
+          Telefonszám <span className="font-normal text-muted">(ha megadod, visszahívunk)</span>
         </label>
         <input id="kapcsolat-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+36 30 123 4567" value={values.phone} onChange={set("phone")} onBlur={blur("phone")} aria-invalid={errors.phone ? true : undefined} aria-describedby={describe("phone")} className="field-input" />
         {errors.phone && <p id="kapcsolat-phone-error" className="field-error">{errors.phone}</p>}

@@ -10,10 +10,10 @@ declare global {
 }
 
 /** A successful form submission: GA4 `generate_lead` and Meta Pixel `Lead`. */
-export function trackLead(form: "demo" | "booking" | "contact") {
+export function trackLead(form: "demo" | "contact") {
   if (typeof window === "undefined") return;
   window.gtag?.("event", "generate_lead", { form_name: form });
-  // Meta counts only the demo request and the booking as leads; a general message is a Contact
+  // Meta counts only the demo request as a lead; a general message is a Contact
   window.fbq?.("track", form === "contact" ? "Contact" : "Lead", { content_name: form });
 }
 

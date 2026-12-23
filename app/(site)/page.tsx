@@ -28,16 +28,16 @@ function Hero() {
       <Container className="grid items-center gap-x-14 gap-y-12 pb-14 pt-8 sm:pt-14 lg:grid-cols-12 lg:pb-20 lg:pt-16">
         <div className="lg:col-span-7">
           <h1 className="hero-fade text-base font-semibold leading-snug text-sky sm:text-lg" style={{ "--d": "0.05s" } as React.CSSProperties}>
-            Weboldalkészítés <span className="whitespace-nowrap">kis- és</span> középvállalkozásoknak
+            Weboldalkészítés kis és nagy cégeknek egyaránt
           </h1>
           <p className="type-display mt-4">
             <span className="hero-line">Előbb megnézed.</span>
             <span className="hero-line">Utána fizetsz.</span>
           </p>
-          <p className="hero-slide type-lead mt-7 max-w-[34rem] text-cloud">
+          <p className="hero-slide type-lead mt-6 sm:mt-7 max-w-[34rem] text-cloud">
             Egy napon belül elkészítjük a céged demo weboldalát, ingyen. Ha tetszik, szerződünk. Ha nem, nem fizetsz semmit.
           </p>
-          <div className="hero-fade mt-9 flex flex-col gap-x-7 gap-y-4 sm:flex-row sm:items-center" style={{ "--d": "0.7s" } as React.CSSProperties}>
+          <div className="hero-fade mt-8 flex flex-col gap-x-7 gap-y-4 sm:mt-9 sm:flex-row sm:items-center" style={{ "--d": "0.7s" } as React.CSSProperties}>
             <ButtonLink href={CTA_HREF} size="lg">
               {CTA_LABEL}
             </ButtonLink>
@@ -50,7 +50,7 @@ function Hero() {
           </div>
         </div>
 
-        <div className="hero-fade min-w-0 lg:col-span-5" style={{ "--d": "0.3s" } as React.CSSProperties}>
+        <div className="hero-window min-w-0 lg:col-span-5">
           <HeroSketch />
         </div>
       </Container>
@@ -115,16 +115,14 @@ export default function HomePage() {
       </Section>
 
       <Section id="mit-kapsz" tone="navy" aria-labelledby="mit-kapsz-cim">
-        <SectionHeading id="mit-kapsz-cim" title="Mit kapsz?" lead="Nem funkciólistát, hanem egy weboldalt, ami megkeresést hoz, és a tiéd." onNavy />
-        <div className="mt-8 sm:mt-12">
-          <Statements items={BENEFITS} />
-        </div>
-        <p className="mt-6 text-cloud">
-          A GEO-ról bővebben:{" "}
-          <Link href="/geo" className="link">
-            mit jelent, hogy az AI is megtalál?
-          </Link>
-        </p>
+        <Statements id="mit-kapsz-cim" title="Mit kapsz?" lead="Nem funkciólistát, hanem egy weboldalt, ami megkeresést hoz, és a tiéd." items={BENEFITS}>
+          <p className="mt-6 text-cloud">
+            A GEO-ról bővebben:{" "}
+            <Link href="/geo" className="link">
+              mit jelent, hogy az AI is megtalál?
+            </Link>
+          </p>
+        </Statements>
       </Section>
 
       <Section id="kerdessor" tone="mist" aria-labelledby="kerdessor-cim">

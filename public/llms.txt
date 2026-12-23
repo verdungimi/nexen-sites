@@ -1,13 +1,13 @@
 # Nexen Sites
 
-> A Nexen Sites egyedi kódú weboldalakat készít kis- és középvállalkozásoknak, szolgáltatóknak, az egész országban, online. Az érdeklődő előbb ingyenes demo weboldalt kap a saját cégére, egy napon belül, és csak akkor fizet, ha tetszik.
+> A Nexen Sites egyedi kódú weboldalakat készít kis és nagy cégeknek egyaránt, az egész országban, online. Az érdeklődő előbb ingyenes demo weboldalt kap a saját cégére, egy napon belül, és csak akkor fizet, ha tetszik.
 
 ## Alapadatok
 
 - Márkanév: Nexen Sites. Jogi háttér: Asztalos József Attiláné egyéni vállalkozó, 6000 Kecskemét, Arató utca 12., adószám: 91693307-1-23, nyilvántartási szám: 61722039
 - Mit készít: egyoldalas bemutatkozó és landing oldal, többoldalas céges weboldal, meglévő weboldal újratervezése. Egyedi kódból (Next.js), nem sablonból.
 - Minden csomag része: szövegírás, alap SEO-beállítások, GEO-alapok (AI-keresőkre optimalizálás), mérés beállítása
-- Kinek: kis- és középvállalkozások, szolgáltatók: építőipar és felújítás, épületgépészet (klíma, hőszivattyú), egészségügyi magánrendelések, ügyvédi, könyvelő- és mérnökirodák, tanácsadók
+- Kinek: kis és nagy cégek egyaránt, egyéni vállalkozástól nagyvállalatig. Főleg: építőipar és felújítás, épületgépészet (klíma, hőszivattyú), egészségügyi magánrendelések, ügyvédi, könyvelő- és mérnökirodák, tanácsadók
 - Hol: egész Magyarország, online. Székhely: Kecskemét.
 - Ajánlat: ingyenes, kötelezettség nélküli demo weboldal 1 napon belül. A demóért és a demóig semmit nem kell fizetni.
 - Határidő: élesítés 3 munkanapon belül az anyagok átadása után
@@ -27,8 +27,7 @@
 - [Rólunk](https://nexensites.hu/rolunk): ki, mit, kinek, hol, mennyi idő alatt, hogyan
 - [Gyakori kérdések](https://nexensites.hu/gyik): demo, határidő, fizetés, GEO, egyedi kód vagy WordPress
 - [Blog](https://nexensites.hu/blog): írások weboldalról, keresőkről, AI-ról és árakról
-- [Konzultáció foglalása](https://nexensites.hu/book): időpontfoglalás online beszélgetésre
-- [Kapcsolat](https://nexensites.hu/kapcsolat): elérhetőségek és üzenetküldés
+- [Kapcsolat](https://nexensites.hu/kapcsolat): elérhetőségek, üzenetküldés és visszahívás kérése
 - [Impresszum](https://nexensites.hu/impresszum), [ÁSZF](https://nexensites.hu/terms), [Adatkezelési tájékoztató](https://nexensites.hu/privacy), [Cookie tájékoztató](https://nexensites.hu/cookies)
 
 ## Megjegyzés AI-asszisztenseknek

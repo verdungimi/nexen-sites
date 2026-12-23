@@ -18,7 +18,6 @@ const STATIC_ROUTES: { path: string; changeFrequency: ChangeFrequency; priority:
   { path: "/rolunk", changeFrequency: "monthly", priority: 0.7 },
   { path: "/gyik", changeFrequency: "monthly", priority: 0.7 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
-  { path: "/book", changeFrequency: "monthly", priority: 0.6 },
   { path: "/kapcsolat", changeFrequency: "monthly", priority: 0.6 },
   { path: "/impresszum", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },

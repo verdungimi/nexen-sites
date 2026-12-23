@@ -256,12 +256,12 @@
    Content is always in the HTML and visible without JavaScript. The hidden start state only applies
    after the inline script in the layout has added `js` to <html>, and never for reduced-motion users. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Panels and rows: one short rise. List items: wiped in along the reading direction. Paragraphs stand still. */
+  /* Panels and rows: one rise. List items: wiped in along the reading direction. Paragraphs stand still. */
   html.js [data-reveal] {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: calc(var(--i, 0) * 45ms);
+    transform: translateY(44px);
+    transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 60ms);
   }
   html.js li[data-reveal] {
     opacity: 1;
@@ -278,13 +278,13 @@
     clip-path: inset(-0.5rem -0.5rem -0.5rem -0.5rem);
   }
 
-  /* Headings of the dark closing sections rise word by word */
+  /* Section headings rise word by word */
   html.js [data-reveal-words] .word {
     display: inline-block;
     opacity: 0;
-    transform: translateY(0.45em);
-    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: calc(var(--w, 0) * 40ms);
+    transform: translateY(0.7em);
+    transition: opacity 0.4s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--w, 0) * 55ms);
   }
   html.js [data-reveal-words].is-in .word {
     opacity: 1;
@@ -301,22 +301,103 @@
     transform: none;
   }
 
-  /* Hero: the two lines of the promise glide into place one after the other on load.
-     The main text moves but never starts invisible: it is painted with the first frame, so the
-     visitor can read it at once (and the browser counts it as the page's largest paint). */
+  /* Hero: the lines of the promise rise out from behind an edge, one after the other, as if set in type. The clip and
+     the shift move together, so the edge itself stands still. The paragraph under them moves but is never invisible:
+     it is painted with the first frame, so there is something to read at once. */
   html.js .hero-line {
     display: block;
-    transform: translateY(0.4em);
-    animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    clip-path: inset(-10% -5% 100% -5%);
+    transform: translateY(100%);
+    animation: hero-line 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
   }
   html.js .hero-line:nth-child(2) {
-    transform: translateY(0.7em);
-    animation-delay: 0.12s;
+    animation-delay: 0.2s;
   }
   html.js .hero-slide {
-    transform: translateY(1.25rem);
-    animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transform: translateY(2rem);
+    animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.25s;
+  }
+  /* The sketch window swings up into place beside them */
+  html.js .hero-window {
+    opacity: 0;
+    transform: translateY(5rem) rotate(3deg);
+    transform-origin: 100% 100%;
+    animation: hero-window 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  }
+  @keyframes hero-line {
+    to {
+      clip-path: inset(-10% -5% -30% -5%);
+      transform: none;
+    }
+  }
+  @keyframes hero-window {
+    40% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Header, first load only: the bars of the N stand up, the diagonal joins them, then the links drop in */
+  html.js .site-header .mono-bar,
+  html.js .site-header .mono-diagonal {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  }
+  html.js .site-header .mono-bar + .mono-bar {
+    transform-origin: top;
     animation-delay: 0.2s;
+  }
+  html.js .site-header .mono-diagonal {
+    transform-origin: top;
+    animation-delay: 0.42s;
+  }
+  html.js .site-header .nav-in {
+    opacity: 0;
+    transform: translateY(-1rem);
+    animation: nav-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.2s + var(--n) * 60ms);
+  }
+  @keyframes nav-in {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* The phone menu rolls down from under the header */
+  .mobile-menu {
+    animation: menu-open 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes menu-open {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  /* "Mit kapsz": the pictures put themselves together when their row arrives */
+  html.js .statement .ba {
+    transform-box: fill-box;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    transition-delay: calc(0.1s + var(--p) * 90ms);
+  }
+  html.js .statement:not(.is-in) .ba-rise {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  html.js .statement:not(.is-in) .ba-pop {
+    transform: scale(0);
+  }
+  html.js .statement:not(.is-in) .ba-draw {
+    transform: scaleX(0);
+  }
+  html.js .statement:not(.is-in) .ba-grow {
+    transform: scaleY(0);
   }
   html.js .hero-fade {
     opacity: 0;
@@ -362,31 +443,138 @@
   display: block;
 }
 
-/* Large benefit lines. Dimmed lines light up while they pass the middle of the screen, driven by the scroll
-   position itself. Browsers without scroll-driven animation simply show them white. */
+/* ---------- Header ---------- */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.25rem;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #5ec2ff;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover {
+  color: #5ec2ff;
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: none;
+  transform-origin: left;
+}
+
+.burger {
+  position: relative;
+  display: block;
+  width: 1.5rem;
+  height: 1.125rem;
+}
+.burger i {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
+}
+.burger i:first-child {
+  transform: translateY(-7px);
+}
+.burger i:last-child {
+  transform: translateY(7px);
+}
+.burger.is-open i:first-child {
+  transform: rotate(45deg);
+}
+.burger.is-open i:nth-child(2) {
+  opacity: 0;
+}
+.burger.is-open i:last-child {
+  transform: rotate(-45deg);
+}
+
+/* How far down the page the visitor is. Browsers without scroll-driven animation leave it out. */
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #5ec2ff;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: read-progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes read-progress {
+    to {
+      transform: none;
+    }
+  }
+}
+
+/* ---------- "Mit kapsz" rows ----------
+   Every row has a line above it. Titles light up, and the line fills with light blue, while the row passes the middle
+   of the screen, driven by the scroll position itself. Browsers without scroll-driven animation show them lit. */
+.statement {
+  position: relative;
+  border-top: 1px solid #2c4a80;
+}
 .statement-title {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 600;
-  font-size: clamp(1.75rem, 1.2rem + 2.3vw, 3.125rem);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.4375rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #ffffff;
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    .statement {
+      view-timeline: --row block;
+    }
+    .statement::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: #5ec2ff;
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: row-line linear both;
+      animation-timeline: --row;
+      animation-range: cover 15% cover 50%;
+    }
     .statement-title {
       animation: statement-light linear both;
-      animation-timeline: view();
-      animation-range: cover 8% cover 92%;
+      animation-timeline: --row;
+      animation-range: cover 5% cover 95%;
+    }
+    @keyframes row-line {
+      to {
+        transform: none;
+      }
     }
     @keyframes statement-light {
       0% {
         color: #8ca2c8;
-        transform: translateX(1.5rem);
       }
-      32%,
-      78% {
+      30%,
+      82% {
         color: #ffffff;
-        transform: none;
       }
       100% {
         color: #8ca2c8;

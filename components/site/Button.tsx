@@ -5,7 +5,7 @@ type Variant = "primary" | "navy" | "outline" | "outlineOnNavy";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[0.875rem] font-bold leading-tight text-center transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-[0.875rem] font-bold leading-tight text-center transition-[background-color,border-color,color,transform] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   // Light blue button, always with dark blue text (light blue text on white is not readable)

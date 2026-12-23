@@ -3,7 +3,7 @@
 // Without SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY the save is skipped and the e-mail still goes out.
 
 export interface LeadRecord {
-  source: "demo" | "booking" | "contact";
+  source: "demo" | "contact";
   name: string;
   email: string;
   company?: string;
@@ -16,8 +16,6 @@ export interface LeadRecord {
   timeline?: string;
   recommended_package?: string;
   message?: string;
-  booking_date?: string;
-  booking_time?: string;
   page?: string;
   utm?: Record<string, string>;
 }

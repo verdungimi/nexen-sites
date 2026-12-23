@@ -76,7 +76,6 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
       { href: "/rolunk", label: "Rólunk" },
       { href: "/blog", label: "Blog" },
       { href: "/gyik", label: "Gyakori kérdések" },
-      { href: "/book", label: "Konzultáció foglalása" },
       { href: "/kapcsolat", label: "Kapcsolat" },
     ],
   },
