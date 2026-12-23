@@ -90,7 +90,7 @@ export default function GeoPage() {
           </div>
           <div className="space-y-5 text-lg leading-relaxed lg:col-span-6 lg:col-start-7">
             <p>
-              Egyre többen nem a Google-be írják be, hogy „klímaszerelő Győrben", hanem megkérdezik egy AI-asszisztenstől, kit ajánl. Az AI ilyenkor
+              Egyre többen nem a Google-be írják be, hogy „klímaszerelő Győrben”, hanem megkérdezik egy AI-asszisztenstől, kit ajánl. Az AI ilyenkor
               weboldalakat olvas el, és azokból rakja össze a választ.
             </p>
             <p>
@@ -120,7 +120,7 @@ export default function GeoPage() {
           <div className="lg:col-span-5">
             <SectionHeading
               id="igy-epul-cim"
-              title="Hogyan néz ki egy AI-nak is érthető oldal?"
+              title="Milyen az oldal, amit az AI is megért?"
               lead="Ugyanúgy, mint egy embernek is jól olvasható oldal, csak következetesebben."
             />
           </div>

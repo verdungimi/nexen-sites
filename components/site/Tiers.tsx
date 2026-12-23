@@ -18,7 +18,7 @@ function PageMap({ id, dark }: { id: string; dark?: boolean }) {
           ...(id === "novekedesi-csomag" ? [0, 1, 2].map((i) => ({ x: i * 50, y: 90, w: 42, h: 28, ad: true })) : []),
         ];
   return (
-    <svg aria-hidden="true" viewBox="0 0 144 118" className="page-map h-auto w-full max-w-[11rem]">
+    <svg aria-hidden="true" viewBox={`0 0 144 ${id === "ceges-weboldal" ? 76 : 118}`} className="page-map h-auto w-full max-w-[11rem]">
       {pages.map((item, index) => (
         <g key={index} className="page-map-item" style={{ "--x": `${-item.x}px`, "--y": `${-item.y}px`, "--n": index } as React.CSSProperties}>
           <rect x={item.x} y={item.y} width={item.w} height={item.h} rx="3.5" fill={item.ad ? (dark ? "#5EC2FF" : "#1B4C8C") : page} />

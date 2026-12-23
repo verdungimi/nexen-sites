@@ -207,7 +207,7 @@ export default function BookingForm() {
                       {/* The weekday is in the column header for sighted users; screen readers get it here */}
                       <span className="sr-only">{day.toLocaleDateString("hu-HU", { weekday: "long" })}, </span>
                       <span className="text-lg tabular-nums">{day.getDate()}</span>
-                      <span className={cn("text-[0.6875rem] font-medium", selected ? "text-cloud" : "text-muted")}>
+                      <span className={cn("text-sm font-medium", selected ? "text-cloud" : "text-muted")}>
                         {day.toLocaleDateString("hu-HU", { month: "short" })}
                       </span>
                     </button>

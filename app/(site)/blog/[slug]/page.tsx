@@ -7,7 +7,7 @@ import JsonLd from "@/components/site/JsonLd";
 import Section from "@/components/site/Section";
 import { SectionHeading } from "@/components/site/Words";
 import { BLOG_POSTS, formatPostDate, getBlogPost, postUpdated } from "@/lib/blog";
-import { BRAND, CTA_HREF, CTA_LABEL, SITE_URL } from "@/lib/site";
+import { BRAND, CTA_HREF, CTA_LABEL, OG_IMAGE, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -25,6 +25,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
+      // An own openGraph object drops the inherited picture, so it is named here again
+      images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
       publishedTime: post.date,
       modifiedTime: postUpdated(post),
     },

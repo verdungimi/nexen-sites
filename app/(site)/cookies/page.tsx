@@ -77,7 +77,7 @@ export default function CookiesPage() {
 
       <h2>Hogyan változtathatod meg a döntésedet?</h2>
       <p>
-        Bármikor, az oldal alján található „Cookie-beállítások" gombbal, vagy itt:{" "}
+        Bármikor, az oldal alján található „Cookie-beállítások” gombbal, vagy itt:{" "}
         <CookieSettingsButton className="link !inline !min-h-0 !text-mid hover:!text-navy">megnyitom a cookie-beállításokat</CookieSettingsButton>.
       </p>
       <p>

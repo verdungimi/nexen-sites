@@ -4,6 +4,9 @@
 
 import { HAS_WORKS } from "./works";
 
+/** The generated share picture (app/(site)/opengraph-image.tsx). Route groups make Next add a fixed hash to its address. */
+export const OG_IMAGE = "/opengraph-image-12o0cb";
+
 export const SITE_URL = "https://nexensites.hu";
 export const BRAND = "Nexen Sites";
 

@@ -11,9 +11,13 @@
 - Új látvány: beírható vázlat a hero mellett, görgetett hatlépéses jelenet, nagy betűs előnyök, rajzolt csomagok.
 - favicon.ico és PNG ikonok.
 
+- Ellenőrzés production builden (2026-12-23): 24 oldal, nincs hibás link vagy horgony; mobil LCP lassú 4G-n 1,7–2,1 mp, CLS 0; kontraszt mindenhol legalább 4,5; Lighthouse mobil akadálymentesség és SEO 100 a főoldalon és a /demo oldalon; űrlapok tesztadattal, e-mail és adatbázis nélkül.
+- Minden cikknek van megosztási képe, a régi kalkulátorra mutató link javítva.
+
 ## Következő lépés
 
-- Teljes ellenőrzés production builden: minden oldal 390 és 1440 px, linkek, kontraszt, LCP, CLS.
+- Imi megnézi az oldalt. Igen után: push, Vercel-előnézet, ott egy próbaküldés valódi kulcsokkal (e-mail és adatbázis), aztán élesítés.
+- Külön ágon, élesítés után: Next.js 14 frissítése (támogatása 2025 októberében lejárt).
 
 ## Imi döntésére vár
 
@@ -22,3 +26,7 @@
 - Webshophoz ajánlott csomag a kvízben (`lib/quiz.ts`).
 - Jogi szövegek átnézése: ÁSZF, adatkezelés, sütik, impresszum.
 - Push, előnézet, élesítés.
+- A piaci ársávokat bemutató blogcikk maradjon-e (saját ár nincs benne).
+- Cloudflare az éles oldalon kitiltja az AI-robotokat, miközben a GEO-oldal a beengedésüket ígéri.
+- `/termekek` és `/zoldhaz-energy`: régi, nyilvános oldalak, nem nyúltunk hozzájuk.
+- Gmail-cím vagy saját domaines e-mail-cím legyen-e kiírva.

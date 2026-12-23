@@ -106,7 +106,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Jogalap:</strong> a hozzájárulásod (GDPR 6. cikk (1) bekezdés a) pont). Ezek az eszközök a hozzájárulásod nélkül be sem töltenek. A
-          hozzájárulásodat bármikor visszavonhatod az oldal alján a „Cookie-beállítások" gombbal.
+          hozzájárulásodat bármikor visszavonhatod az oldal alján a „Cookie-beállítások” gombbal.
         </li>
       </ul>
 

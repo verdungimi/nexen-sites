@@ -30,7 +30,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <p>A GEO (Generative Engine Optimization) azt jelenti, hogy a weboldaladat az AI-keresőkre is felkészíted: úgy épül fel, hogy a ChatGPT, a Gemini, a Perplexity és a Claude megtalálja, megértse és idézni tudja. Nem a keresőoptimalizálás helyett van, hanem mellette. Garanciát senki nem adhat rá, hogy egy AI ajánlani fog, de az esélyedet lehet javítani.</p>
 
 <h2>Miért lett ez most fontos?</h2>
-<p>Egyre többen nem kulcsszavakat írnak a keresőbe, hanem megkérdeznek egy AI-asszisztenst: „Ki tud nekem hőszivattyút telepíteni Szegeden?" Az asszisztens ilyenkor weboldalakat olvas el, és azokból állítja össze a választ. Aki a forrásai között van, azt megemlíti. Aki nincs, az kimarad, akármilyen jó a munkája.</p>
+<p>Egyre többen nem kulcsszavakat írnak a keresőbe, hanem megkérdeznek egy AI-asszisztenst: „Ki tud nekem hőszivattyút telepíteni Szegeden?” Az asszisztens ilyenkor weboldalakat olvas el, és azokból állítja össze a választ. Aki a forrásai között van, azt megemlíti. Aki nincs, az kimarad, akármilyen jó a munkája.</p>
 <p>Egy kisvállalkozásnak ez azt jelenti, hogy a weboldalnak már nem csak az embereknek és a Google-nek kell érthetőnek lennie, hanem egy harmadik olvasónak is.</p>
 
 <h2>Miben más a GEO, mint a SEO?</h2>
@@ -327,7 +327,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <p>Ha két-három ajánlatot kérsz egy weboldalra, jó eséllyel nagyon eltérő összegeket kapsz. Első ránézésre mindegyik ugyanazt ígéri: szép, mobilbarát, keresőbarát oldalt. A különbség a sorok között van, és ezt érdemes előre kibontani. Egy rosszul választott weboldal ugyanis nem a számlán drága, hanem az elmaradt megkeresésekben.</p>
 
 <h2>A weboldal befektetés, nem költség</h2>
-<p>Egy bejáratott szolgáltató cégnél egyetlen új megbízás értéke gyakran százezrekben vagy milliókban mérhető. Ha egy weboldal évente csak néhány jó ügyféllel többet hoz, az már többszörösen megtérülhet. Ha viszont jól néz ki, de senki nem kér rajta ajánlatot, akkor bármennyibe került, kidobott pénz. A főoldali <a href="/#kalkulator">megtérülés-kalkulátorral</a> a saját számaiddal is megbecsülheted, mennyit ér neked egy jobb oldal.</p>
+<p>Egy bejáratott szolgáltató cégnél egyetlen új megbízás értéke gyakran százezrekben vagy milliókban mérhető. Ha egy weboldal évente csak néhány jó ügyféllel többet hoz, az már többszörösen megtérülhet. Ha viszont jól néz ki, de senki nem kér rajta ajánlatot, akkor bármennyibe került, kidobott pénz. Ezért érdemes előbb látni, mit kapsz: az <a href="/demo">ingyenes demo</a> a saját cégedre készül, és csak akkor fizetsz, ha tetszik.</p>
 
 <h2>Mitől lesz értéke egy weboldalnak?</h2>
 <ul>

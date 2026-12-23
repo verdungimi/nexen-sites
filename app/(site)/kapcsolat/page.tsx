@@ -21,7 +21,7 @@ export default function ContactPage() {
       <PageHero
         title="Kapcsolat"
         crumbs={[{ href: "/kapcsolat", label: "Kapcsolat" }]}
-        answer={`A Nexen Sitest telefonon a ${CONTACT.phone} számon éred el, ${CONTACT.hours} között, e-mailben pedig a ${CONTACT.email} címen. A kapcsolattartó ${CONTACT.person}. Az egész országban dolgozunk, online, a székhelyünk Kecskeméten van. Ha weboldalt szeretnél, a leggyorsabb út az ingyenes demo kérése.`}
+        answer={`A Nexen Sitest telefonon a ${CONTACT.phone.replace(/ /g, "\u00a0")} számon éred el, ${CONTACT.hours} között, e-mailben pedig a ${CONTACT.email} címen. A kapcsolattartó ${CONTACT.person}. Az egész országban dolgozunk, online, a székhelyünk Kecskeméten van. Ha weboldalt szeretnél, a leggyorsabb út az ingyenes demo kérése.`}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={CTA_HREF} size="lg">
