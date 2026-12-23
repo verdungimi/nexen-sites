@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-const DISALLOW = ["/api/", "/admin", "/thank-you"];
+const DISALLOW = ["/api/", "/thank-you"];
 
 /**
  * Search and AI crawlers that are allowed by name, so no generic rule can ever shut them out by accident.

@@ -12,8 +12,6 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
-        // Legacy (admin, Zöldház Energy)
-        archivo: ["var(--font-archivo)", "system-ui", "sans-serif"],
       },
       colors: {
         // Nexen Sites palette: dark blue, light blue, white. Values are fixed hex on purpose (no theming).
@@ -36,22 +34,6 @@ const config: Config = {
         cloud: "#C7D8EE", // secondary text on dark blue
         danger: "#B3261E",
         success: "#17694B",
-
-        // Legacy tokens, still used by the admin panel's shared UI components (app/(legacy))
-        graphite: {
-          DEFAULT: "rgb(var(--graphite) / <alpha-value>)",
-          raised: "rgb(var(--graphite-raised) / <alpha-value>)",
-          strong: "rgb(var(--graphite-strong) / <alpha-value>)",
-        },
-        rule: "rgb(var(--rule) / <alpha-value>)",
-        bone: "rgb(var(--bone) / <alpha-value>)",
-        fog: "rgb(var(--fog) / <alpha-value>)",
-        brass: {
-          DEFAULT: "rgb(var(--brass) / <alpha-value>)",
-          hover: "rgb(var(--brass-hover) / <alpha-value>)",
-        },
-        moss: "rgb(var(--moss) / <alpha-value>)",
-        rust: "rgb(var(--rust) / <alpha-value>)",
       },
       maxWidth: {
         site: "77.5rem",
