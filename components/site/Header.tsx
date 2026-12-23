@@ -3,14 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { Phone } from "lucide-react";
 import { CONTACT, CTA_HREF, CTA_LABEL, NAV_ITEMS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { buttonClasses } from "./Button";
 import Container from "./Container";
 import Logo from "./Logo";
 
-/** Dark blue header, sticky on every page. On phones the links move into a full-screen menu. */
+/**
+ * Dark blue header, sticky on every page. On phones the links move into a full-screen menu. The mark draws itself and
+ * the links drop in on the first load; after that a light blue line along the bottom shows how far down the page you are.
+ */
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -41,7 +44,7 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "on-navy sticky top-0 z-40 bg-navy text-white transition-shadow duration-300",
+        "site-header on-navy sticky top-0 z-40 bg-navy text-white transition-shadow duration-300",
         scrolled && !open && "shadow-[0_1px_0_#2C4A80,0_10px_30px_-18px_rgba(0,0,0,0.6)]"
       )}
     >
@@ -50,17 +53,14 @@ export default function Header() {
 
         <nav aria-label="Fő menü" className="hidden lg:block">
           <ul className="flex items-center gap-8">
-            {NAV_ITEMS.map((item) => {
+            {NAV_ITEMS.map((item, index) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
-                <li key={item.href}>
+                <li key={item.href} className="nav-in" style={{ "--n": index } as React.CSSProperties}>
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "inline-flex min-h-11 items-center border-y-2 border-t-transparent font-medium transition-colors duration-200 hover:text-sky",
-                      active ? "border-b-sky" : "border-b-transparent"
-                    )}
+                    className={cn("nav-link inline-flex min-h-11 items-center font-medium", active && "is-active")}
                   >
                     {item.label}
                   </Link>
@@ -70,7 +70,7 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-5">
+        <div className="nav-in flex items-center gap-2 sm:gap-5" style={{ "--n": NAV_ITEMS.length } as React.CSSProperties}>
           <a href={`tel:${CONTACT.phoneHref}`} className="hidden min-h-11 items-center font-semibold transition-colors hover:text-sky xl:inline-flex">
             {CONTACT.phone}
           </a>
@@ -92,7 +92,11 @@ export default function Header() {
             onClick={() => setOpen((value) => !value)}
             className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-xl lg:hidden"
           >
-            {open ? <X aria-hidden="true" className="h-6 w-6" /> : <Menu aria-hidden="true" className="h-6 w-6" />}
+            <span aria-hidden="true" className={cn("burger", open && "is-open")}>
+              <i />
+              <i />
+              <i />
+            </span>
           </button>
         </div>
       </Container>
@@ -100,7 +104,7 @@ export default function Header() {
       <div
         id="mobil-menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-navy lg:hidden"
+        className="mobile-menu fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-navy lg:hidden"
       >
         <Container className="flex min-h-full flex-col pb-8 pt-2">
           <nav aria-label="Mobil menü">

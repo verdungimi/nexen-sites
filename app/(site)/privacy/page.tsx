@@ -5,7 +5,7 @@ import { CONTACT, LEGAL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Adatkezelési tájékoztató",
   description:
-    "Milyen adatokat kezel a Nexen Sites a demo-kérés, a foglalás és a kapcsolatfelvétel során, milyen célból, meddig, és kik az adatfeldolgozók.",
+    "Milyen adatokat kezel a Nexen Sites a demo-kérés és a kapcsolatfelvétel során, milyen célból, meddig, és kik az adatfeldolgozók.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -62,20 +62,6 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Cél:</strong> a demo weboldal elkészítése, a kapcsolatfelvétel és az ajánlatadás.
-        </li>
-        <li>
-          <strong>Jogalap:</strong> a szerződéskötést megelőzően, a kérésedre tett lépések (GDPR 6. cikk (1) bekezdés b) pont).
-        </li>
-      </ul>
-
-      <h3>Konzultációfoglalás</h3>
-      <ul>
-        <li>
-          <strong>Adatok:</strong> név, cégnév (ha megadod), telefonszám, e-mail-cím, a választott téma és megjegyzés (ha megadod), a választott nap
-          és időpont.
-        </li>
-        <li>
-          <strong>Cél:</strong> az időpont egyeztetése és a beszélgetés előkészítése.
         </li>
         <li>
           <strong>Jogalap:</strong> a szerződéskötést megelőzően, a kérésedre tett lépések (GDPR 6. cikk (1) bekezdés b) pont).

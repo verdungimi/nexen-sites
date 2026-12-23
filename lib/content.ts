@@ -56,31 +56,39 @@ export const SHORT_STEPS = [
 export interface Benefit {
   title: string;
   text: string;
+  /** Small picture beside the row (see components/site/BenefitArt.tsx) */
+  art?: "own" | "text" | "phone" | "found" | "measure" | "after";
 }
 
 /** "Mit kapsz": benefits, not features. */
 export const BENEFITS: Benefit[] = [
   {
+    art: "own",
     title: "Olyan oldal, ami csak a tiéd",
     text: "Egyedi kódból építjük, nem sablonból, nem Wixből és nem WordPressből. A teljes díj kifizetésével a kód a tiéd lesz.",
   },
   {
+    art: "text",
     title: "Nem neked kell megírnod",
     text: "A szövegeket mi írjuk meg a cégedről, minden csomagban. Neked csak át kell nézned, hogy szakmailag stimmel-e.",
   },
   {
+    art: "phone",
     title: "Telefonról is könnyű megkeresni téged",
     text: "Először mobilra tervezünk: gyors betöltés, jól olvasható szöveg, kattintható telefonszám, rövid űrlap.",
   },
   {
+    art: "found",
     title: "Megtalál a Google, és megért az AI is",
     text: "Keresőoptimalizálási alapok, rendbe tett Google cégprofil és GEO: az oldalt úgy építjük fel, hogy a ChatGPT, a Gemini, a Perplexity és a Claude megtalálja, megértse és idézni tudja.",
   },
   {
+    art: "measure",
     title: "Látod, honnan jön a megkeresés",
     text: "Beállítjuk a mérést, így tudod, hány hívás és ajánlatkérés érkezik az oldalról, és melyik forrásból.",
   },
   {
+    art: "after",
     title: "Nem maradsz magadra az átadás után",
     text: "Segítünk a domain és a tárhely beüzemelésében, megmutatjuk az adminfelületet, és 14 napig díjmentesen javítjuk a hibákat.",
   },

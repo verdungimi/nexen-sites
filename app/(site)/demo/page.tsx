@@ -106,10 +106,7 @@ export default function DemoPage() {
       )}
 
       <Section tone="navy" aria-labelledby="demo-mit-kapsz-cim">
-        <SectionHeading id="demo-mit-kapsz-cim" title="Mit kapsz, ha megrendeled?" onNavy />
-        <div className="mt-8 sm:mt-12">
-          <Statements items={BENEFITS} />
-        </div>
+        <Statements id="demo-mit-kapsz-cim" title="Mit kapsz, ha megrendeled?" items={BENEFITS} />
       </Section>
 
       <Section aria-labelledby="demo-gyik-cim">

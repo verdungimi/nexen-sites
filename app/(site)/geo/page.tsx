@@ -109,10 +109,7 @@ export default function GeoPage() {
       </Section>
 
       <Section tone="navy" aria-labelledby="mit-kapsz-geo-cim">
-        <SectionHeading id="mit-kapsz-geo-cim" title="Mit kapsz a GEO-ban?" lead="Hat dolog, amit a weboldaladon és körülötte elvégzünk." onNavy />
-        <div className="mt-8 sm:mt-12">
-          <Statements items={GEO_ITEMS} />
-        </div>
+        <Statements id="mit-kapsz-geo-cim" title="Mit kapsz a GEO-ban?" lead="Hat dolog, amit a weboldaladon és körülötte elvégzünk." items={GEO_ITEMS} />
       </Section>
 
       <Section tone="mist" aria-labelledby="igy-epul-cim">

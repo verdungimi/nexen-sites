@@ -16,9 +16,12 @@ const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
   },
-  // /about was replaced by /rolunk
+  // /about was replaced by /rolunk; online booking was dropped in favour of calls and call-backs
   async redirects() {
-    return [{ source: "/about", destination: "/rolunk", permanent: true }];
+    return [
+      { source: "/about", destination: "/rolunk", permanent: true },
+      { source: "/book", destination: "/kapcsolat", permanent: true },
+    ];
   },
   // Image optimization
   images: {

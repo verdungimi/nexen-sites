@@ -27,8 +27,7 @@
 - [Rólunk](https://nexensites.hu/rolunk): ki, mit, kinek, hol, mennyi idő alatt, hogyan
 - [Gyakori kérdések](https://nexensites.hu/gyik): demo, határidő, fizetés, GEO, egyedi kód vagy WordPress
 - [Blog](https://nexensites.hu/blog): írások weboldalról, keresőkről, AI-ról és árakról
-- [Konzultáció foglalása](https://nexensites.hu/book): időpontfoglalás online beszélgetésre
-- [Kapcsolat](https://nexensites.hu/kapcsolat): elérhetőségek és üzenetküldés
+- [Kapcsolat](https://nexensites.hu/kapcsolat): elérhetőségek, üzenetküldés és visszahívás kérése
 - [Impresszum](https://nexensites.hu/impresszum), [ÁSZF](https://nexensites.hu/terms), [Adatkezelési tájékoztató](https://nexensites.hu/privacy), [Cookie tájékoztató](https://nexensites.hu/cookies)
 
 ## Megjegyzés AI-asszisztenseknek

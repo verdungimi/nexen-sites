@@ -1,14 +1,12 @@
 // Validation utilities (shared by the API routes and the client-side form checks)
 
-import { isTimeSlot } from "./booking-options";
-
 export interface ValidationResult {
   isValid: boolean;
   errors: Record<string, string>;
 }
 
-/** Error texts for every form on the site (the name is historical). */
-export const BOOKING_ERRORS = {
+/** Error texts for every form on the site. */
+export const FORM_ERRORS = {
   nameRequired: "Add meg a neved.",
   nameTooShort: "A név legalább 2 karakter legyen.",
   emailRequired: "Add meg az e-mail-címed.",
@@ -18,8 +16,6 @@ export const BOOKING_ERRORS = {
   companyRequired: "Add meg a céged nevét.",
   linkInvalid: "Ez nem tűnik linknek. Például: cegnev.hu vagy facebook.com/cegnev.",
   messageRequired: "Írd le röviden, miben segíthetünk.",
-  timeslot: "Válassz napot és időpontot.",
-  privacy: "A foglaláshoz el kell fogadnod az adatkezelési tájékoztatót.",
 } as const;
 
 /** Country prefixes we accept in front of a Hungarian number: +36, 0036 or the domestic 06. */
@@ -92,55 +88,6 @@ export function suggestEmailDomain(email: string): string | undefined {
   return match ? `${email.slice(0, at)}@${match}` : undefined;
 }
 
-/** Accepts a calendar date or a full ISO 8601 timestamp (what Date#toISOString produces). */
-export function isValidIsoDate(value: unknown): boolean {
-  if (typeof value !== "string") return false;
-  const isoPattern = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?)?$/;
-  return isoPattern.test(value) && !Number.isNaN(Date.parse(value));
-}
-
-export function validateBookingData(data: {
-  name?: string;
-  email?: string;
-  phone?: string;
-  privacyAccepted?: boolean;
-  selectedDate?: string;
-  selectedTime?: string;
-}): ValidationResult {
-  const errors: Record<string, string> = {};
-
-  if (!data.name) {
-    errors.name = BOOKING_ERRORS.nameRequired;
-  } else if (data.name.trim().length < 2) {
-    errors.name = BOOKING_ERRORS.nameTooShort;
-  }
-
-  if (!data.email) {
-    errors.email = BOOKING_ERRORS.emailRequired;
-  } else if (!validateEmail(data.email)) {
-    errors.email = BOOKING_ERRORS.emailInvalid;
-  }
-
-  if (!data.phone) {
-    errors.phone = BOOKING_ERRORS.phoneRequired;
-  } else if (!validatePhone(data.phone)) {
-    errors.phone = BOOKING_ERRORS.phoneInvalid;
-  }
-
-  if (!isValidIsoDate(data.selectedDate) || !isTimeSlot(data.selectedTime)) {
-    errors.timeslot = BOOKING_ERRORS.timeslot;
-  }
-
-  if (!data.privacyAccepted) {
-    errors.privacy = BOOKING_ERRORS.privacy;
-  }
-
-  return {
-    isValid: Object.keys(errors).length === 0,
-    errors,
-  };
-}
-
 export function sanitizeString(input: string): string {
   return input.trim().replace(/[<>]/g, "");
 }
@@ -169,29 +116,29 @@ export function validateLeadData(data: {
   const errors: Record<string, string> = {};
 
   if (!data.name?.trim()) {
-    errors.name = BOOKING_ERRORS.nameRequired;
+    errors.name = FORM_ERRORS.nameRequired;
   } else if (data.name.trim().length < 2) {
-    errors.name = BOOKING_ERRORS.nameTooShort;
+    errors.name = FORM_ERRORS.nameTooShort;
   }
 
   if (!data.company?.trim()) {
-    errors.company = BOOKING_ERRORS.companyRequired;
+    errors.company = FORM_ERRORS.companyRequired;
   }
 
   if (!data.phone?.trim()) {
-    errors.phone = BOOKING_ERRORS.phoneRequired;
+    errors.phone = FORM_ERRORS.phoneRequired;
   } else if (!validatePhone(data.phone)) {
-    errors.phone = BOOKING_ERRORS.phoneInvalid;
+    errors.phone = FORM_ERRORS.phoneInvalid;
   }
 
   if (!data.email?.trim()) {
-    errors.email = BOOKING_ERRORS.emailRequired;
+    errors.email = FORM_ERRORS.emailRequired;
   } else if (!validateEmail(data.email.trim())) {
-    errors.email = BOOKING_ERRORS.emailInvalid;
+    errors.email = FORM_ERRORS.emailInvalid;
   }
 
   if (data.link && !validateLink(data.link)) {
-    errors.link = BOOKING_ERRORS.linkInvalid;
+    errors.link = FORM_ERRORS.linkInvalid;
   }
 
   return { isValid: Object.keys(errors).length === 0, errors };
@@ -207,23 +154,23 @@ export function validateContactData(data: {
   const errors: Record<string, string> = {};
 
   if (!data.name?.trim()) {
-    errors.name = BOOKING_ERRORS.nameRequired;
+    errors.name = FORM_ERRORS.nameRequired;
   } else if (data.name.trim().length < 2) {
-    errors.name = BOOKING_ERRORS.nameTooShort;
+    errors.name = FORM_ERRORS.nameTooShort;
   }
 
   if (!data.email?.trim()) {
-    errors.email = BOOKING_ERRORS.emailRequired;
+    errors.email = FORM_ERRORS.emailRequired;
   } else if (!validateEmail(data.email.trim())) {
-    errors.email = BOOKING_ERRORS.emailInvalid;
+    errors.email = FORM_ERRORS.emailInvalid;
   }
 
   if (data.phone?.trim() && !validatePhone(data.phone)) {
-    errors.phone = BOOKING_ERRORS.phoneInvalid;
+    errors.phone = FORM_ERRORS.phoneInvalid;
   }
 
   if (!data.message?.trim() || data.message.trim().length < 5) {
-    errors.message = BOOKING_ERRORS.messageRequired;
+    errors.message = FORM_ERRORS.messageRequired;
   }
 
   return { isValid: Object.keys(errors).length === 0, errors };

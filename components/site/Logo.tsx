@@ -15,9 +15,9 @@ export function Monogram({ tone = "onNavy", className }: { tone?: Tone; classNam
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("h-9 w-9 flex-none", className)}>
       <rect width="32" height="32" rx="8" fill={colors.tile} />
-      <rect x="7" y="7" width="5" height="18" rx="1.2" fill={colors.bars} />
-      <rect x="20" y="7" width="5" height="18" rx="1.2" fill={colors.bars} />
-      <path d="M7 7h5.5L25 25h-5.5z" fill={colors.diagonal} />
+      <rect className="mono-bar" x="7" y="7" width="5" height="18" rx="1.2" fill={colors.bars} />
+      <rect className="mono-bar" x="20" y="7" width="5" height="18" rx="1.2" fill={colors.bars} />
+      <path className="mono-diagonal" d="M7 7h5.5L25 25h-5.5z" fill={colors.diagonal} />
     </svg>
   );
 }

@@ -1,4 +1,3 @@
-import { PURPOSE_OPTIONS, optionLabel } from "./booking-options";
 import { QUIZ, answerLabel, recommendPackage, urgencyLabel, isQuizComplete, type QuizAnswers } from "./quiz";
 import { CONTACT } from "./site";
 
@@ -90,20 +89,6 @@ function escapeHtml(value: string): string {
 /** Given name for a greeting. Hungarian order is family name first, so it is the last word. */
 function givenName(fullName: string): string {
   return fullName.trim().split(/\s+/).pop() || fullName;
-}
-
-/** Formats the booked day in Hungarian time, so a UTC server cannot shift it by a day. */
-function formatBookingDate(isoDate?: string): string {
-  if (!isoDate) return NOT_GIVEN;
-  const date = new Date(isoDate);
-  if (Number.isNaN(date.getTime())) return NOT_GIVEN;
-  return date.toLocaleDateString("hu-HU", {
-    timeZone: "Europe/Budapest",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    weekday: "long",
-  });
 }
 
 // E-mail palette (hex is fine here: e-mail clients do not see the site's CSS)
@@ -290,87 +275,6 @@ export function formatLeadConfirmation(data: { name: string; company: string }) 
       <p style="margin:18px 0 0 0;font-size:15px;line-height:1.6;">Kérdésed van? Hívj bármikor: <a href="tel:${CONTACT.phoneHref}" style="${LINK_STYLE}">${CONTACT.phone}</a>, vagy válaszolj erre a levélre.</p>`
     ),
     footer: "Ezt a levelet azért kaptad, mert demót kértél a nexensites.hu oldalon.",
-  });
-
-  return { subject, text, html };
-}
-
-export interface BookingEmailData {
-  name: string;
-  company?: string;
-  email: string;
-  phone: string;
-  purpose?: string;
-  description?: string;
-  selectedDate?: string;
-  selectedTime?: string;
-}
-
-export function formatBookingEmail(data: BookingEmailData) {
-  const purpose = optionLabel(PURPOSE_OPTIONS, data.purpose) ?? NOT_GIVEN;
-  const slot = `${formatBookingDate(data.selectedDate)}${data.selectedTime ? `, ${data.selectedTime}` : ""}`;
-  const subject = `Konzultáció: ${data.company || data.name} (${slot})`;
-
-  const text = [
-    "ÚJ KONZULTÁCIÓS FOGLALÁS",
-    "",
-    `Kért időpont: ${slot}`,
-    `Miben segíthetünk: ${purpose}`,
-    "",
-    `Név: ${data.name}`,
-    ...(data.company ? [`Cégnév: ${data.company}`] : []),
-    `Telefonszám: ${data.phone}`,
-    `E-mail: ${data.email}`,
-    ...(data.description ? ["", "Megjegyzés:", data.description] : []),
-    "",
-    "Következő lépés: igazold vissza az időpontot, és küldd el a hívás linkjét.",
-  ].join("\n");
-
-  const html = htmlLayout({
-    subject,
-    kicker: "Nexen Sites, konzultációfoglalás",
-    title: escapeHtml(data.company || data.name),
-    subtitle: escapeHtml(slot),
-    body:
-      htmlSection("Kapcsolat", htmlTable(contactRows(data))) +
-      htmlSection("Miben segíthetünk", htmlTable([["Téma", escapeHtml(purpose)]])) +
-      (data.description
-        ? htmlSection(
-            "Megjegyzés",
-            `<div style="border-top:1px solid ${C.line};padding-top:12px;font-size:15px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(data.description)}</div>`
-          )
-        : ""),
-    footer: "A levél automatikusan készült a nexensites.hu foglalási űrlapjából.",
-  });
-
-  return { subject, text, html };
-}
-
-export function formatBookingConfirmation(data: BookingEmailData) {
-  const slot = `${formatBookingDate(data.selectedDate)}${data.selectedTime ? `, ${data.selectedTime}` : ""}`;
-  const subject = "Megkaptuk a konzultációs foglalásod";
-  const text = [
-    `Szia ${givenName(data.name)}!`,
-    "",
-    `Megkaptuk a foglalásod erre az időpontra: ${slot}.`,
-    "Hamarosan visszaigazoljuk, és elküldjük az online hívás linkjét.",
-    "",
-    `Ha változna valami, hívj bármikor: ${CONTACT.phone}, vagy válaszolj erre a levélre.`,
-    "",
-    "Nexen Sites",
-  ].join("\n");
-
-  const html = htmlLayout({
-    subject,
-    kicker: "Nexen Sites",
-    title: "Megkaptuk a foglalásod",
-    subtitle: escapeHtml(slot),
-    body: htmlSection(
-      "Mi történik most?",
-      `<p style="margin:0;border-top:1px solid ${C.line};padding-top:12px;font-size:15px;line-height:1.6;">Szia ${escapeHtml(givenName(data.name))}! Hamarosan visszaigazoljuk az időpontot, és elküldjük az online hívás linkjét.</p>
-      <p style="margin:14px 0 0 0;font-size:15px;line-height:1.6;">Ha változna valami, hívj bármikor: <a href="tel:${CONTACT.phoneHref}" style="${LINK_STYLE}">${CONTACT.phone}</a>, vagy válaszolj erre a levélre.</p>`
-    ),
-    footer: "Ezt a levelet azért kaptad, mert konzultációt foglaltál a nexensites.hu oldalon.",
   });
 
   return { subject, text, html };

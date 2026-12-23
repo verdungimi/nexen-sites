@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CTA_HREF } from "@/lib/site";
 import { SKETCHES, sketchFor } from "@/lib/sketch";
 import { cn } from "@/lib/utils";
@@ -9,17 +9,47 @@ import { readAnswers, storeAnswers, storeCompany } from "@/lib/visitor";
 import SketchFrame from "./SketchFrame";
 import { useVisitorSketch } from "./useVisitorSketch";
 
+const TOUR_STEP_MS = 3600;
+
 /**
  * "Előbb megnézed", taken literally: the visitor types the company's name, picks a trade, and a sketch of the
  * site puts itself together. What they give here is carried into the quiz and the form.
+ * Until they touch it, the window walks through the five trades once, then rests on the first. Pointing at it pauses
+ * the walk; a tap, a click or keyboard focus ends it.
  */
 export default function HeroSketch() {
   const { company, industry } = useVisitorSketch();
   const touched = useRef(false);
-  const sketch = sketchFor(industry);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const hovered = useRef(false);
+  const [tour, setTour] = useState(0);
+  const [stopped, setStopped] = useState(false);
+  const sketch = industry ? sketchFor(industry) : SKETCHES[tour];
+  const touring = !stopped && !industry && !company;
+
+  useEffect(() => {
+    if (!touring || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let step = 0;
+    const timer = window.setInterval(() => {
+      const box = rootRef.current?.getBoundingClientRect();
+      const visible = box && box.bottom > 0 && box.top < window.innerHeight;
+      if (document.hidden || hovered.current || !visible) return;
+      step += 1;
+      touched.current = true;
+      setTour(step % SKETCHES.length);
+      if (step === SKETCHES.length) setStopped(true);
+    }, TOUR_STEP_MS);
+    return () => window.clearInterval(timer);
+  }, [touring]);
 
   return (
-    <div>
+    <div
+      ref={rootRef}
+      onPointerEnter={(event) => (hovered.current = event.pointerType === "mouse")}
+      onPointerLeave={() => (hovered.current = false)}
+      onPointerDown={() => setStopped(true)}
+      onFocus={() => setStopped(true)}
+    >
       <label htmlFor="vazlat-ceg" className="block font-semibold">
         Írd be a céged nevét, és nézd, mi lesz belőle
       </label>
