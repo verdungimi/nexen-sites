@@ -278,9 +278,9 @@ export const FAQ_GROUPS: FaqGroup[] = [
     title: "Rólunk és az átadás után",
     items: [
       {
-        question: "Ki készít weboldalt kisvállalkozásnak?",
+        question: "Ki készít weboldalt cégeknek és vállalkozásoknak?",
         answer:
-          "A Nexen Sites kis- és középvállalkozásoknak és szolgáltatóknak készít egyedi kódú weboldalt az egész országban, online. Előbb ingyenes demo weboldalt kapsz a saját cégedre, és csak akkor fizetsz, ha tetszik. Főleg építőipari, épületgépészeti cégeknek, egészségügyi magánrendelőknek, ügyvédi, könyvelő- és mérnökirodáknak, tanácsadóknak dolgozunk.",
+          "A Nexen Sites kis és nagy cégeknek egyaránt készít egyedi kódú weboldalt az egész országban, online. Előbb ingyenes demo weboldalt kapsz a saját cégedre, és csak akkor fizetsz, ha tetszik. Főleg építőipari, épületgépészeti cégeknek, egészségügyi magánrendelőknek, ügyvédi, könyvelő- és mérnökirodáknak, tanácsadóknak dolgozunk.",
       },
       {
         question: "Csak kecskeméti cégekkel dolgoztok?",

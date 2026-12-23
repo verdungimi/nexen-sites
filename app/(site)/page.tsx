@@ -28,7 +28,7 @@ function Hero() {
       <Container className="grid items-center gap-x-14 gap-y-12 pb-14 pt-8 sm:pt-14 lg:grid-cols-12 lg:pb-20 lg:pt-16">
         <div className="lg:col-span-7">
           <h1 className="hero-fade text-base font-semibold leading-snug text-sky sm:text-lg" style={{ "--d": "0.05s" } as React.CSSProperties}>
-            Weboldalkészítés <span className="whitespace-nowrap">kis- és</span> középvállalkozásoknak
+            Weboldalkészítés kis és nagy cégeknek egyaránt
           </h1>
           <p className="type-display mt-4">
             <span className="hero-line">Előbb megnézed.</span>

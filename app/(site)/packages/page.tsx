@@ -13,7 +13,7 @@ import { CTA_HREF, CTA_LABEL, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Weboldal csomagok szövegírással",
   description:
-    "Három weboldal csomag kis- és középvállalkozásoknak, mindegyikben szövegírás, SEO- és GEO-alapok. Előbb ingyenes demót kapsz, utána írásos ajánlatot.",
+    "Három weboldal csomag kis és nagy cégeknek, mindegyikben szövegírás, SEO- és GEO-alapok. Előbb ingyenes demót kapsz, utána írásos ajánlatot.",
   alternates: { canonical: "/packages" },
 };
 

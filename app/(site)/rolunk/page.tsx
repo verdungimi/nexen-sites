@@ -10,7 +10,7 @@ import { CONTACT, CTA_HREF, CTA_LABEL, LEGAL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Rólunk: ki készíti a weboldalad?",
   description:
-    "A Nexen Sites egyedi kódú weboldalakat készít kis- és középvállalkozásoknak az egész országban, online. Székhely: Kecskemét. Tények egy helyen.",
+    "A Nexen Sites egyedi kódú weboldalakat készít kis és nagy cégeknek az egész országban, online. Székhely: Kecskemét. Tények egy helyen.",
   alternates: { canonical: "/rolunk" },
 };
 
@@ -25,7 +25,7 @@ const FACTS: { term: string; detail: React.ReactNode }[] = [
   {
     term: "Kinek",
     detail:
-      "Kis- és középvállalkozásoknak, szolgáltatóknak, akiknek nincs weboldaluk, vagy elavult. Főleg építőipari és felújító cégeknek, épületgépészeknek, egészségügyi magánrendelőknek, ügyvédi, könyvelő- és mérnökirodáknak, tanácsadóknak.",
+      "Kis és nagy cégeknek egyaránt, egyéni vállalkozástól nagyvállalatig, ha nincs weboldaluk, vagy elavult. Főleg építőipari és felújító cégeknek, épületgépészeknek, egészségügyi magánrendelőknek, ügyvédi, könyvelő- és mérnökirodáknak, tanácsadóknak.",
   },
   { term: "Hol", detail: `Az egész országban, online. A székhely: ${LEGAL.address}` },
   {
@@ -78,7 +78,7 @@ export default function AboutPage() {
       <PageHero
         title="Ki a Nexen Sites?"
         crumbs={[{ href: "/rolunk", label: "Rólunk" }]}
-        answer="A Nexen Sites egyedi kódú weboldalakat készít kis- és középvállalkozásoknak, szolgáltatóknak, az egész országban, online. A székhely Kecskemét. Az érdeklődő előbb ingyenes demo weboldalt kap a saját cégére, egy napon belül, és csak akkor fizet, ha tetszik. A kész oldalt az anyagok átadása után három munkanapon belül élesítjük."
+        answer="A Nexen Sites egyedi kódú weboldalakat készít kisebb vállalkozásoknak és nagyobb cégeknek egyaránt, az egész országban, online. A székhely Kecskemét. Az érdeklődő előbb ingyenes demo weboldalt kap a saját cégére, egy napon belül, és csak akkor fizet, ha tetszik. A kész oldalt az anyagok átadása után három munkanapon belül élesítjük."
       />
 
       <Section aria-labelledby="tenyek-cim">

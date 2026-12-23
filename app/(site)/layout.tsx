@@ -27,7 +27,7 @@ const body = Instrument_Sans({
 });
 
 const DESCRIPTION =
-  "Egyedi kódú weboldal kis- és középvállalkozásoknak. Előbb megnézed az ingyenes demót a saját cégedre, és csak akkor fizetsz, ha tetszik.";
+  "Egyedi kódú weboldal kis és nagy cégeknek egyaránt. Előbb megnézed az ingyenes demót a saját cégedre, és csak akkor fizetsz, ha tetszik.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

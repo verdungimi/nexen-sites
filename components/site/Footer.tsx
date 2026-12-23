@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <LogoStatic />
             <p className="mt-5 max-w-sm text-cloud">
-              Egyedi kódú weboldalak kis- és középvállalkozásoknak, az egész országban. Előbb megnézed az ingyenes demót,
+              Egyedi kódú weboldalak kis és nagy cégeknek, az egész országban. Előbb megnézed az ingyenes demót,
               és csak akkor fizetsz, ha tetszik.
             </p>
             <Link href={CTA_HREF} className="link link-block mt-3">

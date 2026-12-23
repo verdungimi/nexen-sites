@@ -86,7 +86,7 @@ export default function GeoPage() {
       <Section aria-labelledby="miert-cim">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <SectionHeading id="miert-cim" title="Miért számít ez egy kisvállalkozásnak?" />
+            <SectionHeading id="miert-cim" title="Miért számít ez a te cégednek?" />
           </div>
           <div className="space-y-5 text-lg leading-relaxed lg:col-span-6 lg:col-start-7">
             <p>
