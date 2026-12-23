@@ -12,10 +12,6 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  // Disable static optimization for portfolio page to avoid Convex SSR issues
-  experimental: {
-    missingSuspenseWithCSRBailout: false,
-  },
   // /about was replaced by /rolunk; online booking was dropped in favour of calls and call-backs
   async redirects() {
     return [

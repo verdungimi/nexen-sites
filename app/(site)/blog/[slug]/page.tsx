@@ -15,8 +15,12 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const post = getBlogPost(params.slug);
+interface BlogPostProps {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: BlogPostProps): Promise<Metadata> {
+  const post = getBlogPost((await params).slug);
   if (!post) return {};
   return {
     title: post.seoTitle ?? post.title,
@@ -33,8 +37,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = getBlogPost(params.slug);
+export default async function BlogPostPage({ params }: BlogPostProps) {
+  const post = getBlogPost((await params).slug);
   if (!post) notFound();
 
   const url = `${SITE_URL}/blog/${post.slug}`;
