@@ -24,6 +24,13 @@ export function buttonClasses(variant: Variant = "primary", size: Size = "md", c
   return cn(base, variants[variant], sizes[size], className);
 }
 
+/**
+ * onMouseDown handler for submit buttons. Pressing the button would take the focus from the last field, its error message
+ * would disappear, and the button would move away between press and release, so the browser would drop the click.
+ * Keeping the focus in the field keeps the button in place; the submit handler checks every field anyway.
+ */
+export const keepFieldFocus = (event: React.MouseEvent) => event.preventDefault();
+
 interface ButtonLinkProps {
   href: string;
   children: React.ReactNode;

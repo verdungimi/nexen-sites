@@ -10,7 +10,7 @@ import { readUtm, trackLead } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { COMPANY_EVENT, readAnswers, readCompany, rememberRequest } from "@/lib/visitor";
 import { suggestEmailDomain, validateLeadData } from "@/lib/validation";
-import { buttonClasses } from "./Button";
+import { buttonClasses, keepFieldFocus } from "./Button";
 
 type FieldName = "name" | "company" | "phone" | "email" | "link";
 
@@ -199,7 +199,7 @@ export default function DemoForm({ answers, idPrefix, onNavy }: DemoFormProps) {
         </p>
       )}
 
-      <button type="submit" disabled={status === "sending"} className={buttonClasses("primary", "lg", "w-full")}>
+      <button type="submit" disabled={status === "sending"} onMouseDown={keepFieldFocus} className={buttonClasses("primary", "lg", "w-full")}>
         {status === "sending" ? (
           <>
             <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" />
