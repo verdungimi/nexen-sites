@@ -120,7 +120,7 @@ const BUSINESS_JSON_LD = {
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="hu" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="hu" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <body>
         {/* Marks that JavaScript runs, before the first paint. Without it every element simply stays visible. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

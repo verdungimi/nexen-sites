@@ -4,10 +4,6 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   generateEtags: true,
-  // Disable ESLint during build to avoid configuration issues
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   // Disable TypeScript errors during build (they will still show as warnings)
   typescript: {
     ignoreBuildErrors: true,

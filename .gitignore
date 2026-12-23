@@ -34,6 +34,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# written by `next dev`
+/AGENTS.md
+
 # convex
 convex/_generated/*
 !convex/_generated/api.d.ts
