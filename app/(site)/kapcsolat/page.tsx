@@ -8,7 +8,7 @@ import ContactForm from "./ContactForm";
 export const metadata: Metadata = {
   title: "Kapcsolat: telefon, e-mail, üzenet",
   description:
-    "Nexen Sites elérhetőségek: +36 70 576 7845, hétfőtől péntekig 9–18 óra, verdung.imi@gmail.com. Az egész országban dolgozunk, online.",
+    "Nexen Sites elérhetőségek: +36 70 576 7845, verdung.imi@gmail.com. Bármikor hívhatsz. Az egész országban dolgozunk, online.",
   alternates: { canonical: "/kapcsolat" },
 };
 
@@ -21,7 +21,7 @@ export default function ContactPage() {
       <PageHero
         title="Kapcsolat"
         crumbs={[{ href: "/kapcsolat", label: "Kapcsolat" }]}
-        answer={`A Nexen Sitest telefonon a ${CONTACT.phone.replace(/ /g, "\u00a0")} számon éred el, ${CONTACT.hours} között, e-mailben pedig a ${CONTACT.email} címen. A kapcsolattartó ${CONTACT.person}. Az egész országban dolgozunk, online, a székhelyünk Kecskeméten van. Ha weboldalt szeretnél, a leggyorsabb út az ingyenes demo kérése.`}
+        answer={`A Nexen Sitest telefonon a ${CONTACT.phone.replace(/ /g, "\u00a0")} számon bármikor eléred, e-mailben pedig a ${CONTACT.email} címen. A kapcsolattartó ${CONTACT.person}. Az egész országban dolgozunk, online, a székhelyünk Kecskeméten van. Ha weboldalt szeretnél, a leggyorsabb út az ingyenes demo kérése.`}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={CTA_HREF} size="lg">
@@ -50,7 +50,7 @@ export default function ContactPage() {
               </div>
               <div className={rowClass}>
                 <dt className="text-muted">Mikor hívhatsz</dt>
-                <dd className={valueClass}>Hétfőtől péntekig 9–18 óra</dd>
+                <dd className={valueClass}>Bármikor</dd>
               </div>
               <div className={rowClass}>
                 <dt className="text-muted">E-mail</dt>

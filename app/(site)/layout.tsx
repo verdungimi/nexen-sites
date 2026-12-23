@@ -106,12 +106,6 @@ const BUSINESS_JSON_LD = {
     addressCountry: "HU",
   },
   areaServed: { "@type": "Country", name: "Magyarország" },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    opens: "09:00",
-    closes: "18:00",
-  },
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",

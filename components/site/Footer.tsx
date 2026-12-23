@@ -49,8 +49,7 @@ export default function Footer() {
               Telefon:{" "}
               <a href={`tel:${CONTACT.phoneHref}`} className="font-semibold text-white hover:text-sky">
                 {CONTACT.phone}
-              </a>{" "}
-              ({CONTACT.hours})
+              </a>
             </span>
             <span className="block">
               E-mail:{" "}

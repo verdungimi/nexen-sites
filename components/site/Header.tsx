@@ -122,7 +122,7 @@ export default function Header() {
               <Phone aria-hidden="true" className="h-5 w-5" />
               {CONTACT.phone}
             </a>
-            <p className="mt-2 text-center text-[0.9375rem] text-cloud">Hívható {CONTACT.hours} között</p>
+            <p className="mt-2 text-center text-[0.9375rem] text-cloud">Bármikor hívhatsz</p>
           </div>
         </Container>
       </div>

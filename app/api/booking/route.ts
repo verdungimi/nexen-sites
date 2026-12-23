@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PURPOSE_OPTIONS, isOptionValue } from "@/lib/booking-options";
-import { ADMIN_EMAIL, formatBookingConfirmation, formatBookingEmail, sendEmail } from "@/lib/email";
+import { ADMIN_EMAIL, flagFastSubmit, formatBookingConfirmation, formatBookingEmail, sendEmail } from "@/lib/email";
 import { saveLead } from "@/lib/leads";
-import { allowRequest, asString, clientIp, looksLikeBot, sanitizeUtm } from "@/lib/spam";
+import { allowRequest, asString, clientIp, isFastSubmit, looksLikeBot, sanitizeUtm } from "@/lib/spam";
 import { sanitizeString, sanitizeText, validateBookingData } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -46,6 +46,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, errors: validation.errors }, { status: 400 });
     }
 
+    const fast = isFastSubmit(data);
+    const content = formatBookingEmail(booking);
     const [saved, email] = await Promise.all([
       saveLead({
         source: "booking",
@@ -59,13 +61,15 @@ export async function POST(request: NextRequest) {
         page: "/book",
         utm: sanitizeUtm(data.utm),
       }),
-      sendEmail({ to: ADMIN_EMAIL, replyTo: booking.email, ...formatBookingEmail(booking) }),
+      sendEmail({ to: ADMIN_EMAIL, replyTo: booking.email, ...(fast ? flagFastSubmit(content) : content) }),
     ]);
 
     if (!saved.saved && !email.success) {
       console.error("Booking lost: neither Supabase nor e-mail worked", { supabase: saved.error, email: email.error });
       return NextResponse.json({ success: false, error: FAILED }, { status: 500 });
     }
+
+    if (fast) return NextResponse.json({ success: true });
 
     const confirmed = await sendEmail({ to: booking.email, replyTo: ADMIN_EMAIL, ...formatBookingConfirmation(booking) });
     if (!confirmed.success) console.warn("Booking confirmation e-mail not sent:", confirmed.error);

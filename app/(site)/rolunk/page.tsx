@@ -56,7 +56,7 @@ const FACTS: { term: string; detail: React.ReactNode }[] = [
         <a href={`tel:${CONTACT.phoneHref}`} className="link whitespace-nowrap">
           {CONTACT.phone}
         </a>
-        , {CONTACT.hours}. E-mail:{" "}
+        , bármikor hívhatsz. E-mail:{" "}
         <a href={`mailto:${CONTACT.email}`} className="link">
           {CONTACT.email}
         </a>

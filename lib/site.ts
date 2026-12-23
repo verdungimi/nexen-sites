@@ -16,7 +16,6 @@ export const CONTACT = {
   phone: "+36 70 576 7845",
   phoneHref: "+36705767845",
   email: "verdung.imi@gmail.com",
-  hours: "hétfőtől péntekig 9–18 óra",
   area: "egész Magyarország, online",
   facebook: "https://www.facebook.com/profile.php?id=61585984076838",
 } as const;

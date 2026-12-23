@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 
-// Spam protection shared by the form APIs: a honeypot field, a minimum fill time and a per-IP rate limit.
+// Spam protection shared by the form APIs: a honeypot field, a fill-time flag and a per-IP rate limit.
 // The rate limit lives in memory, so it is per server instance. It stops simple floods; it is not a firewall.
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -33,13 +33,20 @@ export function allowRequest(ip: string, now = Date.now()): boolean {
 }
 
 /**
- * Bots fill every field and submit instantly. A filled honeypot or a too-fast submit is treated as spam.
- * The API answers such requests with a normal success so the bot learns nothing.
+ * Only a bot fills the hidden honeypot field. The API answers such requests with a normal success,
+ * so the bot learns nothing, and nothing is sent.
  */
 export function looksLikeBot(data: Record<string, unknown>): boolean {
-  if (typeof data.fax === "string" && data.fax.trim() !== "") return true;
-  if (typeof data.elapsedMs === "number" && data.elapsedMs < MIN_FILL_MS) return true;
-  return false;
+  return typeof data.fax === "string" && data.fax.trim() !== "";
+}
+
+/**
+ * A very fast submit is usually a bot, but a visitor whose phone fills in the form can be this quick too.
+ * Such a request must never be dropped: it goes to Imi with a note in the subject. Only the confirmation
+ * to the given address is held back, because a bot may have typed a stranger's address.
+ */
+export function isFastSubmit(data: Record<string, unknown>): boolean {
+  return typeof data.elapsedMs === "number" && data.elapsedMs < MIN_FILL_MS;
 }
 
 export function asString(value: unknown, maxLength = 500): string {

@@ -61,6 +61,20 @@ export async function sendEmail(data: EmailData): Promise<{ success: boolean; me
   }
 }
 
+/** Marks the copy to Imi when the form was submitted suspiciously fast (see isFastSubmit in lib/spam.ts). */
+export function flagFastSubmit<T extends { subject: string; text: string; html: string }>(content: T): T {
+  const note = "Gyors kitöltés, lehet spam. Az érdeklődő nem kapott automatikus visszaigazolást.";
+  return {
+    ...content,
+    subject: `${content.subject} – gyors kitöltés, lehet spam`,
+    text: `${note}\n\n${content.text}`,
+    html: content.html.replace(
+      /<body[^>]*>/,
+      (tag) => `${tag}<p style="margin:0;padding:20px 16px 0;text-align:center;font-size:15px;line-height:1.5;font-weight:600;color:${C.navy};">${note}</p>`
+    ),
+  };
+}
+
 const NOT_GIVEN = "Nincs megadva";
 
 /** Escapes user-provided values before they are placed into the HTML template. */
@@ -256,7 +270,7 @@ export function formatLeadConfirmation(data: { name: string; company: string }) 
     "2. Jelentkezünk, és egy rövid online hívásban megmutatjuk.",
     "3. Ha tetszik, megbeszéljük a folytatást. Ha nem, nem fizetsz semmit.",
     "",
-    `Kérdésed van? Hívj: ${CONTACT.phone} (${CONTACT.hours}), vagy válaszolj erre a levélre.`,
+    `Kérdésed van? Hívj bármikor: ${CONTACT.phone}, vagy válaszolj erre a levélre.`,
     "",
     "Nexen Sites",
   ].join("\n");
@@ -273,7 +287,7 @@ export function formatLeadConfirmation(data: { name: string; company: string }) 
         <li>Jelentkezünk, és egy rövid online hívásban megmutatjuk.</li>
         <li>Ha tetszik, megbeszéljük a folytatást. Ha nem, nem fizetsz semmit.</li>
       </ol>
-      <p style="margin:18px 0 0 0;font-size:15px;line-height:1.6;">Kérdésed van? Hívj: <a href="tel:${CONTACT.phoneHref}" style="${LINK_STYLE}">${CONTACT.phone}</a> (${CONTACT.hours}), vagy válaszolj erre a levélre.</p>`
+      <p style="margin:18px 0 0 0;font-size:15px;line-height:1.6;">Kérdésed van? Hívj bármikor: <a href="tel:${CONTACT.phoneHref}" style="${LINK_STYLE}">${CONTACT.phone}</a>, vagy válaszolj erre a levélre.</p>`
     ),
     footer: "Ezt a levelet azért kaptad, mert demót kértél a nexensites.hu oldalon.",
   });
@@ -341,7 +355,7 @@ export function formatBookingConfirmation(data: BookingEmailData) {
     `Megkaptuk a foglalásod erre az időpontra: ${slot}.`,
     "Hamarosan visszaigazoljuk, és elküldjük az online hívás linkjét.",
     "",
-    `Ha változna valami, hívj: ${CONTACT.phone} (${CONTACT.hours}), vagy válaszolj erre a levélre.`,
+    `Ha változna valami, hívj bármikor: ${CONTACT.phone}, vagy válaszolj erre a levélre.`,
     "",
     "Nexen Sites",
   ].join("\n");
@@ -354,7 +368,7 @@ export function formatBookingConfirmation(data: BookingEmailData) {
     body: htmlSection(
       "Mi történik most?",
       `<p style="margin:0;border-top:1px solid ${C.line};padding-top:12px;font-size:15px;line-height:1.6;">Szia ${escapeHtml(givenName(data.name))}! Hamarosan visszaigazoljuk az időpontot, és elküldjük az online hívás linkjét.</p>
-      <p style="margin:14px 0 0 0;font-size:15px;line-height:1.6;">Ha változna valami, hívj: <a href="tel:${CONTACT.phoneHref}" style="${LINK_STYLE}">${CONTACT.phone}</a> (${CONTACT.hours}), vagy válaszolj erre a levélre.</p>`
+      <p style="margin:14px 0 0 0;font-size:15px;line-height:1.6;">Ha változna valami, hívj bármikor: <a href="tel:${CONTACT.phoneHref}" style="${LINK_STYLE}">${CONTACT.phone}</a>, vagy válaszolj erre a levélre.</p>`
     ),
     footer: "Ezt a levelet azért kaptad, mert konzultációt foglaltál a nexensites.hu oldalon.",
   });
