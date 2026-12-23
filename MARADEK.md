@@ -16,7 +16,7 @@
 
 - Imi döntései (2026-12-23): webshopot nem készítünk, minden említése kikerült az oldalról; a régi `/termekek` és `/zoldhaz-energy` oldal törölve; az ÁSZF jó; az e-mail-cím marad; Google-értékelő link most nem kell; a munkák egyelőre rejtve maradnak. Élesítés jóváhagyva.
 
-- Next.js frissítés (2026-12-23, `chore/nextjs-upgrade` ág): 14.2.35 → 15.5.31 → 16.5.3, React 18.3 → 19.3. A 16-os az aktív támogatott verzió, a 15-ös csak 2027. január 31-ig kap biztonsági javítást. Ellenőrizve 390 és 1440 px-en: minden oldal képe és szövege azonos a 14-essel, nincs hibás link, a mozgások egyeznek, a sütisáv, a kvíz és a két űrlap működik, a `/book` a kapcsolat oldalra visz; mobil LCP lassú 4G-n legfeljebb 1,67 mp, CLS 0,001 alatt. A megosztási kép címe nem változott. Az oldal innentől Safari 16.4-et, illetve Chrome 111-et vagy újabbat kér.
+- Next.js frissítés (2026-12-23, `chore/nextjs-upgrade` ág): 14.2.35 → 15.5.31 → 16.5.3, React 18.3 → 19.3. A 16-os az aktív támogatott verzió, a 15-ös csak 2027. január 31-ig kap biztonsági javítást. Ellenőrizve 390 és 1440 px-en: minden oldal képe és szövege azonos a 14-essel, nincs hibás link, a mozgások egyeznek, a sütisáv, a kvíz és a két űrlap működik, a `/book` a kapcsolat oldalra visz; mobil LCP lassú 4G-n legfeljebb 1,62 mp, CLS 0,001 alatt. A törölt admin, képfeltöltő és Convex 12 csomagja is kikerült, a típusellenőrzés (`npm run lint`) hibátlan. A megosztási kép címe nem változott. Az oldal innentől Safari 16.4-et, illetve Chrome 111-et vagy újabbat kér.
 
 ## Következő lépés
 
