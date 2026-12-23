@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarCheck, Check, Loader2 } from "lucide-react";
 import { buttonClasses } from "@/components/site/Button";
 import { PURPOSE_OPTIONS, TIME_SLOTS } from "@/lib/booking-options";
+import { isPublicHoliday } from "@/lib/holidays";
 import { CONTACT } from "@/lib/site";
 import { readUtm, trackLead } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -13,7 +14,7 @@ import { BOOKING_ERRORS, suggestEmailDomain, validateBookingData } from "@/lib/v
 const WEEKDAY_SHORT = ["H", "K", "Sze", "Cs", "P"];
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** The next ten weekdays, starting tomorrow. */
+/** The next ten working days, starting tomorrow: no weekends, no Hungarian public holidays. */
 function upcomingWeekdays(count = 10): Date[] {
   const days: Date[] = [];
   const cursor = new Date();
@@ -21,7 +22,7 @@ function upcomingWeekdays(count = 10): Date[] {
   while (days.length < count) {
     cursor.setDate(cursor.getDate() + 1);
     const weekday = cursor.getDay();
-    if (weekday !== 0 && weekday !== 6) days.push(new Date(cursor));
+    if (weekday !== 0 && weekday !== 6 && !isPublicHoliday(cursor)) days.push(new Date(cursor));
   }
   return days;
 }
@@ -180,7 +181,7 @@ export default function BookingForm() {
         </p>
         <div ref={dayGroupRef} role="group" aria-labelledby="nap-cimke" className="mt-3 min-h-[9.5rem]">
           {days.length > 0 && (
-            <div className="grid grid-cols-5 gap-1.5 pb-2 text-center text-[0.8125rem] text-muted sm:gap-2" aria-hidden="true">
+            <div className="grid grid-cols-5 gap-1.5 pb-2 text-center text-sm text-muted sm:gap-2" aria-hidden="true">
               {WEEKDAY_SHORT.map((weekday) => (
                 <span key={weekday}>{weekday}</span>
               ))}
@@ -248,7 +249,7 @@ export default function BookingForm() {
                 <Check aria-hidden="true" strokeWidth={3} className="h-4 w-4" />
               </span>
               <span>
-                <span className="block text-[0.8125rem] text-muted">A kiválasztott időpont</span>
+                <span className="block text-sm text-muted">A kiválasztott időpont</span>
                 <span className="block font-semibold">{summary}</span>
               </span>
             </>

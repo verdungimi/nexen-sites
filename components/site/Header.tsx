@@ -58,8 +58,8 @@ export default function Header() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "inline-flex min-h-11 items-center border-b-2 font-medium transition-colors duration-200 hover:text-sky",
-                      active ? "border-sky" : "border-transparent"
+                      "inline-flex min-h-11 items-center border-y-2 border-t-transparent font-medium transition-colors duration-200 hover:text-sky",
+                      active ? "border-b-sky" : "border-b-transparent"
                     )}
                   >
                     {item.label}
@@ -105,7 +105,7 @@ export default function Header() {
         <Container className="flex min-h-full flex-col pb-8 pt-2">
           <nav aria-label="Mobil menü">
             <ul>
-              {[...NAV_ITEMS, { href: "/rolunk", label: "Rólunk" }, { href: "/blog", label: "Blog" }, { href: "/kapcsolat", label: "Kapcsolat" }].map((item) => (
+              {[...NAV_ITEMS, { href: "/blog", label: "Blog" }, { href: "/kapcsolat", label: "Kapcsolat" }].map((item) => (
                 <li key={item.href} className="border-b border-navy-line">
                   <Link href={item.href} className="flex min-h-[3.75rem] items-center font-display text-2xl font-semibold">
                     {item.label}

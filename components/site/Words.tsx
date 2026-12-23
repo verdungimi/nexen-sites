@@ -26,18 +26,18 @@ interface SectionHeadingProps {
   lead?: React.ReactNode;
   as?: "h1" | "h2";
   className?: string;
-  /** Text colour of the lead on dark sections */
+  /** On dark sections the lead is light and the heading rises word by word; elsewhere headings stand still */
   onNavy?: boolean;
 }
 
 export function SectionHeading({ id, title, lead, as: Tag = "h2", className, onNavy }: SectionHeadingProps) {
   return (
     <div className={cn("max-w-3xl", className)}>
-      <Tag id={id} className={Tag === "h1" ? "type-h1" : "type-h2"} data-reveal-words>
-        <Words text={title} />
+      <Tag id={id} className={Tag === "h1" ? "type-h1" : "type-h2"} data-reveal-words={onNavy ? "" : undefined}>
+        {onNavy ? <Words text={title} /> : title}
       </Tag>
       {lead && (
-        <p className={cn("type-lead measure mt-5", onNavy ? "text-cloud" : "text-muted")} data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+        <p className={cn("type-lead measure mt-5", onNavy ? "text-cloud" : "text-muted")}>
           {lead}
         </p>
       )}

@@ -13,8 +13,6 @@ export default function Faq({ items, onNavy, openFirst }: { items: FaqItem[]; on
           key={item.question}
           open={openFirst && index === 0}
           className={cn("faq-item group border-t", onNavy ? "border-navy-line" : "border-line")}
-          data-reveal
-          style={{ "--i": Math.min(index, 5) } as React.CSSProperties}
         >
           <summary className="flex min-h-[4rem] cursor-pointer list-none items-center justify-between gap-5 py-4 [&::-webkit-details-marker]:hidden">
             <h3 className="font-display text-[1.25rem] font-semibold leading-snug sm:text-[1.375rem]">{item.question}</h3>

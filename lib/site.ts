@@ -2,6 +2,8 @@
 // The same name, address and phone number must appear word for word on the Google Business Profile
 // and the Facebook page (AI search engines cross-check them).
 
+import { HAS_WORKS } from "./works";
+
 export const SITE_URL = "https://nexensites.hu";
 export const BRAND = "Nexen Sites";
 
@@ -34,19 +36,28 @@ export const CTA_HREF = "/demo";
 
 /**
  * Google review link for /velemeny (https://g.page/r/…/review).
- * [IMI: a Google cégprofil értékelő linkje] Until it is set, the page shows a placeholder instead of a button.
+ * Until it is set, the page asks for the review by e-mail instead.
  */
 export const GOOGLE_REVIEW_URL = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ?? "";
 
-export const NAV_ITEMS = [
-  { href: "/portfolio", label: "Munkáink" },
+interface NavLink {
+  href: string;
+  label: string;
+}
+
+/** Hidden while there is no approved work to show (see lib/works.ts) */
+const WORKS_LINK: NavLink[] = HAS_WORKS ? [{ href: "/portfolio", label: "Munkáink" }] : [];
+
+export const NAV_ITEMS: NavLink[] = [
+  ...WORKS_LINK,
   { href: "/packages", label: "Csomagok" },
   { href: "/folyamat", label: "Folyamat" },
   { href: "/geo", label: "GEO" },
   { href: "/gyik", label: "GYIK" },
-] as const;
+  { href: "/rolunk", label: "Rólunk" },
+];
 
-export const FOOTER_GROUPS = [
+export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
   {
     title: "Szolgáltatás",
     links: [
@@ -54,7 +65,7 @@ export const FOOTER_GROUPS = [
       { href: "/packages", label: "Csomagok" },
       { href: "/geo", label: "GEO: AI-keresőkre optimalizálás" },
       { href: "/folyamat", label: "Hogyan dolgozunk" },
-      { href: "/portfolio", label: "Munkáink" },
+      ...WORKS_LINK,
     ],
   },
   {
@@ -76,10 +87,4 @@ export const FOOTER_GROUPS = [
       { href: "/cookies", label: "Cookie tájékoztató" },
     ],
   },
-] as const;
-
-/**
- * The legal texts were rewritten for the 2026 rebuild and have not been checked by a lawyer yet.
- * While this is true, the legal pages show a notice. Set to false after the review.
- */
-export const LEGAL_REVIEW_PENDING = true;
+];

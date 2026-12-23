@@ -1,8 +1,9 @@
 // Finished client sites shown on the home page and on /portfolio.
 //
-// [IMI: mely elkészült munkák mutathatók meg név szerint, képpel?]
+// Only works the user has named and approved may be added (two clients have contracts, neither is approved yet).
 // Add each one here with a desktop and a phone screenshot in public/works/.
-// While the list is empty, the pages show clearly marked placeholders instead of invented work.
+// While the list is empty, every "Munkáink" section, menu item and sitemap entry is hidden,
+// and /portfolio redirects to the home page. Adding the first work brings all of them back.
 
 export interface Work {
   /** Client or project name as it may be shown publicly */
@@ -20,4 +21,4 @@ export interface Work {
 
 export const WORKS: Work[] = [];
 
-export const WORK_PLACEHOLDER_COUNT = 3;
+export const HAS_WORKS = WORKS.length > 0;

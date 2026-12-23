@@ -1,0 +1,495 @@
+/* The sketch website (SketchFrame) and the scroll scene beside the process steps (ProcessScene).
+   Sizes are in cqw: 1cqw = 1% of the frame's width. */
+.sk-cq {
+  container-type: inline-size;
+}
+.sk-window {
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2.6cqw;
+  background: #ffffff;
+  color: #0b1e3f;
+  box-shadow: 0 5cqw 10cqw -6cqw rgba(3, 10, 24, 0.75);
+}
+.sk-address {
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+  height: 6.4cqw;
+  padding: 0 2.6cqw;
+  background: #d5e3f2;
+}
+.sk-address i {
+  width: 1.7cqw;
+  height: 1.7cqw;
+  border-radius: 50%;
+  background: #8fabcd;
+}
+.sk-address span {
+  margin-left: 1.4cqw;
+  padding: 0.5cqw 2.4cqw;
+  border-radius: 9cqw;
+  background: #ffffff;
+  font-size: 2.6cqw;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.sk {
+  --bg: #ffffff;
+  --fg: #0b1e3f;
+  --bar: #c4d9ee;
+  --btn: #0b1e3f;
+  --btn-fg: #ffffff;
+  --chip: #eef6fd;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  text-align: left;
+}
+.sk-air {
+  --bg: #5ec2ff;
+  --bar: #a9defd;
+  --chip: #ffffff;
+}
+.sk-care {
+  --bg: #eef6fd;
+  --chip: #ffffff;
+  --btn: #1b4c8c;
+}
+.sk-office {
+  --bg: #1b4c8c;
+  --fg: #ffffff;
+  --bar: #4a77b3;
+  --btn: #5ec2ff;
+  --btn-fg: #0b1e3f;
+  --chip: #2c5e9f;
+}
+.sk-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 3.4cqw;
+  padding: 3.2cqw 4.4cqw 0;
+  font-size: 2.3cqw;
+  font-weight: 500;
+}
+.sk-name {
+  min-width: 0;
+  margin-right: auto;
+  overflow: hidden;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 4.2cqw;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-nav {
+  flex: none;
+}
+.sk-main {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: 0 4.4cqw;
+}
+.sk-head {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 6.7cqw;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+.sk-action {
+  margin-top: 3cqw;
+}
+.sk-bar {
+  position: relative;
+  display: inline-block;
+}
+.sk-bar::after {
+  content: "";
+  position: absolute;
+  inset: 12% 0 8%;
+  border-radius: 0.8cqw;
+  background: var(--bar);
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.sk-button {
+  padding: 1.7cqw 3.4cqw;
+  border-radius: 1.6cqw;
+  background: var(--btn);
+  color: var(--btn-fg);
+  font-size: 2.9cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sk-button::after {
+  inset: 0;
+  border-radius: inherit;
+}
+.sk-art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  height: 100%;
+}
+.sk-art svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-wall .sk-art {
+  bottom: 10.6cqw;
+  width: 42%;
+  height: 64%;
+}
+.sk-air .sk-art {
+  width: 34%;
+  bottom: 6%;
+  height: 66%;
+}
+.sk-care .sk-art {
+  width: 44%;
+  right: 2%;
+  bottom: 6%;
+}
+.sk-office .sk-art {
+  width: 44%;
+  right: 3%;
+  bottom: 4%;
+}
+.sk-path .sk-art {
+  bottom: 10.6cqw;
+  width: 50%;
+  height: 66%;
+}
+.sk-ask {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  height: 10.6cqw;
+  padding: 0 4.4cqw;
+  background: var(--strip, transparent);
+  font-size: 2.7cqw;
+}
+.sk-wall,
+.sk-path {
+  --strip: #eef6fd;
+  --chip: #ffffff;
+}
+.sk-ask-title {
+  margin-right: 1cqw;
+  font-weight: 700;
+}
+.sk-ask b {
+  padding: 1.1cqw 2.4cqw;
+  border-radius: 9cqw;
+  background: var(--chip);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.sk-ask b.is-on {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* ---------- Scroll scene ---------- */
+.scene-picture {
+  position: sticky;
+  z-index: 5;
+  top: 4.5rem;
+  margin: 0 -1.25rem;
+  padding: 1rem 1.25rem 1.5rem;
+  background: linear-gradient(#eef6fd 90%, rgba(238, 246, 253, 0));
+}
+.scene-stage {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 17.5rem);
+  margin: 0 auto;
+  color: #0b1e3f;
+}
+.scene-steps {
+  padding-top: 0.5rem;
+}
+.scene-step {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem 0 2.25rem;
+}
+.scene-number {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #d5e3f2;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.scene-step.is-active .scene-number {
+  background: #0b1e3f;
+  color: #ffffff;
+}
+@media (min-width: 1024px) {
+  .scene-picture {
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 4.5rem 0 0;
+    background: none;
+  }
+  .scene-stage {
+    width: 100%;
+  }
+  .scene-steps {
+    padding: 16vh 0 22vh;
+  }
+  .scene-step {
+    min-height: 42vh;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0;
+  }
+  .scene-number {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.5rem;
+  }
+}
+
+.scene-layer {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  border-radius: 0.8em;
+  font-size: clamp(0.6875rem, 2.7cqw, 1.125rem);
+  background: #ffffff;
+  box-shadow: 0 1.4em 3em -1em rgba(11, 30, 63, 0.5);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.scene-layer svg {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+}
+.scene-quiz {
+  left: 20%;
+  top: 26%;
+  width: 60%;
+  display: grid;
+  gap: 0.6em;
+  padding: 1.1em;
+}
+.scene-quiz-title {
+  margin-bottom: 0.2em;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.3em;
+}
+.scene-quiz span:not(.scene-quiz-title) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7em 0.9em;
+  border-radius: 0.6em;
+  background: #eef6fd;
+}
+.scene-quiz span.is-on {
+  background: #0b1e3f !important;
+  color: #ffffff;
+}
+.scene-quiz svg {
+  color: #5ec2ff;
+}
+.scene-call,
+.scene-live {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.8em 1.2em;
+  border-radius: 9em;
+}
+.scene-call {
+  right: -2%;
+  bottom: 18%;
+  background: #0b1e3f;
+  color: #ffffff;
+}
+.scene-call svg {
+  color: #5ec2ff;
+}
+.scene-live {
+  right: 4%;
+  top: -5%;
+  background: #5ec2ff;
+}
+.scene-contract {
+  right: 5%;
+  top: 9%;
+  width: max(40%, 8.5rem);
+  aspect-ratio: 1 / 1.22;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  padding: 1.4em;
+  border-radius: 0.3em;
+}
+.scene-contract-title {
+  margin-bottom: 0.2em;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.5em;
+}
+.scene-contract i {
+  height: 0.5em;
+  border-radius: 1em;
+  background: #d5e3f2;
+}
+.scene-contract svg {
+  width: 90%;
+  height: auto;
+  margin-top: auto;
+  border-bottom: 0.12em solid #0b1e3f;
+}
+.scene-care {
+  left: 8%;
+  right: 8%;
+  bottom: -4%;
+  display: flex;
+  justify-content: space-around;
+  padding: 1em 0.8em;
+}
+.scene-care span {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.scene-care svg {
+  color: #1b4c8c;
+}
+.scene[data-step="1"] .scene-quiz,
+.scene[data-step="3"] .scene-call,
+.scene[data-step="4"] .scene-contract,
+.scene[data-step="5"] .scene-live,
+.scene[data-step="6"] .scene-live,
+.scene[data-step="6"] .scene-care {
+  opacity: 1;
+  visibility: visible;
+}
+.scene[data-step="1"] .sk-bar::after {
+  transform: scaleX(1);
+}
+.scene[data-step="1"] .sk-bar > span {
+  opacity: 0;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Assembly: every bar of the wireframe wipes off its own text, the headline first */
+  html.js .sk-mode-intro .sk-bar::after {
+    animation: sk-wipe 0.5s cubic-bezier(0.65, 0, 0.2, 1) both;
+    animation-delay: calc(var(--start) + var(--b) * 90ms);
+  }
+  html.js .sk-mode-intro .sk-bar > span {
+    animation: sk-text 0.01s linear both;
+    animation-delay: calc(var(--start) + var(--b) * 90ms);
+  }
+  html.js .sk-mode-intro .art-part {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sk-part 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--start) + 0.1s + var(--p, 0) * 60ms);
+  }
+  @keyframes sk-wipe {
+    from {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes sk-text {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes sk-part {
+    from {
+      opacity: 0;
+      transform: translateY(-14%);
+    }
+  }
+
+  .scene .sk-bar::after {
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.2, 1);
+    transition-delay: calc(var(--b) * 80ms);
+  }
+  .scene .sk-bar > span {
+    transition: opacity 0.01s linear;
+    transition-delay: calc(var(--b) * 80ms);
+  }
+  .scene .art-part {
+    transform-box: fill-box;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    transition-delay: calc(0.1s + var(--p, 0) * 50ms);
+  }
+  .scene[data-step="1"] .art-part {
+    opacity: 0;
+    transform: translateY(-14%);
+  }
+
+  /* Leaving is quick and plain, arriving has a direction of its own */
+  .scene-layer {
+    transition: opacity 0.18s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.18s;
+  }
+  .scene[data-step] .scene-layer {
+    transition-delay: 0s;
+  }
+  .scene-quiz {
+    transform: scale(0.94);
+  }
+  .scene-call {
+    transform: translateX(14%);
+  }
+  .scene-contract {
+    transform: translate(18%, 6%) rotate(7deg);
+  }
+  .scene-live {
+    transform: translateY(-60%);
+  }
+  .scene-care {
+    transform: translateY(45%);
+  }
+  .scene[data-step="1"] .scene-quiz,
+  .scene[data-step="3"] .scene-call,
+  .scene[data-step="5"] .scene-live,
+  .scene[data-step="6"] .scene-live,
+  .scene[data-step="6"] .scene-care {
+    transform: none;
+  }
+  .scene[data-step="4"] .scene-contract {
+    transform: rotate(-2deg);
+  }
+  .scene-contract path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .scene[data-step="4"] .scene-contract path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.45, 0, 0.3, 1) 0.3s;
+  }
+}

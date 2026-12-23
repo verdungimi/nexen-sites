@@ -113,7 +113,7 @@ export interface Recommendation {
 
 /**
  * Recommended package with a one-sentence reason.
- * [IMI: a „Webshop" cél melyik csomagot ajánlja?] Until that is decided, a webshop gets its own result,
+ * Undecided: which package the "Webshop" goal maps to. Until the user decides, a webshop gets its own result,
  * because none of the three packages covers it clearly.
  */
 export function recommendPackage(answers: QuizAnswers): Recommendation {

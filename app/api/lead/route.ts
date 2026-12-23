@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
     const confirmed = await sendEmail({ to: lead.email, replyTo: ADMIN_EMAIL, ...confirmation });
     if (!confirmed.success) console.warn("Lead confirmation e-mail not sent:", confirmed.error);
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, confirmed: confirmed.success && !confirmed.error });
   } catch (error) {
     console.error("Error processing lead:", error);
     return NextResponse.json(

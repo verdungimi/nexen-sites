@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Check, Loader2 } from "lucide-react";
-import { QUIZ_EVENT, QUIZ_STORAGE_KEY, type QuizAnswers } from "@/lib/quiz";
+import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
+import { QUIZ_EVENT, type QuizAnswers } from "@/lib/quiz";
 import { CONTACT, CTA_LABEL } from "@/lib/site";
 import { readUtm, trackLead } from "@/lib/track";
 import { cn } from "@/lib/utils";
+import { COMPANY_EVENT, readAnswers, readCompany, rememberRequest } from "@/lib/visitor";
 import { suggestEmailDomain, validateLeadData } from "@/lib/validation";
 import { buttonClasses } from "./Button";
 
@@ -40,15 +42,6 @@ const FIELDS: {
 
 const EMPTY: Record<FieldName, string> = { name: "", company: "", phone: "", email: "", link: "" };
 
-function readStoredAnswers(): QuizAnswers {
-  try {
-    const raw = window.sessionStorage.getItem(QUIZ_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as QuizAnswers) : {};
-  } catch {
-    return {};
-  }
-}
-
 interface DemoFormProps {
   /** Quiz answers to attach. Without this prop the form picks up the answers of a quiz filled in earlier on the page. */
   answers?: QuizAnswers;
@@ -59,29 +52,36 @@ interface DemoFormProps {
 
 /**
  * Demo request form: name, company, phone, e-mail and an optional link.
+ * After a successful request the visitor lands on /thank-you.
  * Phone and e-mail are checked strictly, on leaving the field and again on submit (and again on the server).
  */
 export default function DemoForm({ answers, idPrefix, onNavy }: DemoFormProps) {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending">("idle");
   const [serverError, setServerError] = useState("");
   const [storedAnswers, setStoredAnswers] = useState<QuizAnswers>({});
   const startedAt = useRef(0);
   const honeypot = useRef<HTMLInputElement>(null);
-  const successRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     startedAt.current = Date.now();
-    setStoredAnswers(readStoredAnswers());
-    const onQuiz = () => setStoredAnswers(readStoredAnswers());
-    window.addEventListener(QUIZ_EVENT, onQuiz);
-    return () => window.removeEventListener(QUIZ_EVENT, onQuiz);
+    const readQuiz = () => setStoredAnswers(readAnswers());
+    // The company name may already be known from the sketch in the hero
+    const fillCompany = () => {
+      const company = readCompany();
+      if (company) setValues((current) => (current.company ? current : { ...current, company }));
+    };
+    readQuiz();
+    fillCompany();
+    window.addEventListener(QUIZ_EVENT, readQuiz);
+    window.addEventListener(COMPANY_EVENT, fillCompany);
+    return () => {
+      window.removeEventListener(QUIZ_EVENT, readQuiz);
+      window.removeEventListener(COMPANY_EVENT, fillCompany);
+    };
   }, []);
-
-  useEffect(() => {
-    if (status === "sent") successRef.current?.focus();
-  }, [status]);
 
   const fieldId = (name: FieldName) => `${idPrefix}-${name}`;
   const emailSuggestion = values.email && !errors.email ? suggestEmailDomain(values.email.trim()) : undefined;
@@ -118,10 +118,12 @@ export default function DemoForm({ answers, idPrefix, onNavy }: DemoFormProps) {
           utm: readUtm(),
         }),
       });
-      const data = (await response.json().catch(() => ({}))) as { success?: boolean; error?: string; errors?: Record<string, string> };
+      const data = (await response.json().catch(() => ({}))) as { success?: boolean; confirmed?: boolean; error?: string; errors?: Record<string, string> };
       if (response.ok && data.success) {
         trackLead("demo");
-        setStatus("sent");
+        rememberRequest({ name: values.name.trim(), company: values.company.trim(), email: values.email.trim(), confirmed: data.confirmed === true });
+        // The button stays in its "sending" state until the thank-you page is there
+        router.push("/thank-you");
         return;
       }
       if (data.errors) setErrors(data.errors);
@@ -131,29 +133,6 @@ export default function DemoForm({ answers, idPrefix, onNavy }: DemoFormProps) {
     }
     setStatus("idle");
   };
-
-  if (status === "sent") {
-    const firstName = values.name.trim().split(/\s+/).pop();
-    return (
-      <div
-        ref={successRef}
-        tabIndex={-1}
-        role="status"
-        className={cn("rounded-3xl p-7 outline-none sm:p-9", onNavy ? "bg-navy-raised" : "bg-mist")}
-      >
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-sky text-navy">
-          <Check aria-hidden="true" strokeWidth={3} className="h-6 w-6" />
-        </span>
-        <h3 className="type-h3 mt-5 !text-[1.75rem]">Köszönjük, {firstName}! Megkaptuk a kérésed.</h3>
-        <p className={cn("mt-3", onNavy ? "text-cloud" : "text-muted")}>
-          Egy napon belül elkészítjük a demo weboldalt a(z) {values.company.trim()} számára, és jelentkezünk, hogy egy rövid online hívásban megmutassuk.
-        </p>
-        <p className={cn("mt-3", onNavy ? "text-cloud" : "text-muted")}>
-          Visszaigazolást küldtünk erre a címre: <strong className={onNavy ? "text-white" : "text-navy"}>{values.email.trim()}</strong>
-        </p>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-label="Ingyenes demo kérése" className="space-y-4">

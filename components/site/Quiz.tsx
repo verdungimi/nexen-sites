@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check, ChevronRight } from "lucide-react";
-import { QUIZ, QUIZ_EVENT, QUIZ_STORAGE_KEY, recommendPackage, type QuizAnswers } from "@/lib/quiz";
+import { QUIZ, QUIZ_EVENT, isQuizComplete, recommendPackage, sanitizeQuizAnswers, type QuizAnswers } from "@/lib/quiz";
 import { trackQuiz } from "@/lib/track";
 import { cn } from "@/lib/utils";
+import { readAnswers, storeAnswers } from "@/lib/visitor";
 import DemoForm from "./DemoForm";
 
 /**
@@ -24,25 +25,35 @@ export default function Quiz({ surface = "mist", idPrefix = "kerdessor", heading
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const [picked, setPicked] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
   const done = step >= QUIZ.length;
   const question = QUIZ[Math.min(step, QUIZ.length - 1)];
   const recommendation = done ? recommendPackage(answers) : null;
 
-  // Move focus to the new question (or the result) so keyboard and screen-reader users follow along
+  // Pick up where the visitor left off: the industry chosen in the hero, or a quiz started on another page
   useEffect(() => {
-    if (moved.current) headingRef.current?.focus({ preventScroll: true });
-  }, [step]);
+    const resume = () => {
+      if (moved.current) return;
+      const known = sanitizeQuizAnswers(readAnswers());
+      const next = QUIZ.findIndex((item) => !known[item.id]);
+      setAnswers(known);
+      setStep(isQuizComplete(known) ? QUIZ.length : next);
+    };
+    resume();
+    window.addEventListener(QUIZ_EVENT, resume);
+    return () => window.removeEventListener(QUIZ_EVENT, resume);
+  }, []);
 
-  const store = (next: QuizAnswers) => {
-    try {
-      window.sessionStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // storage blocked: the answers still travel with this form
-    }
-    window.dispatchEvent(new Event(QUIZ_EVENT));
-  };
+  // Move focus to the new question (or the result) so keyboard and screen-reader users follow along,
+  // and bring its first line back on screen when the previous question was longer than the phone
+  useEffect(() => {
+    if (!moved.current) return;
+    headingRef.current?.focus({ preventScroll: true });
+    const top = cardRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 64 || top > window.innerHeight * 0.6) cardRef.current?.scrollIntoView({ block: "start" });
+  }, [step]);
 
   const choose = (value: string) => {
     if (picked) return;
@@ -55,7 +66,7 @@ export default function Quiz({ surface = "mist", idPrefix = "kerdessor", heading
     window.setTimeout(
       () => {
         setAnswers(next);
-        store(next);
+        storeAnswers(next);
         setPicked(null);
         setStep(step + 1);
         if (step + 1 >= QUIZ.length) trackQuiz("quiz_complete", { recommended_package: recommendPackage(next).name });
@@ -72,15 +83,16 @@ export default function Quiz({ surface = "mist", idPrefix = "kerdessor", heading
   const restart = () => {
     moved.current = true;
     setAnswers({});
-    store({});
+    storeAnswers({});
     setStep(0);
   };
 
   return (
     <div
+      ref={cardRef}
       data-hide-sticky
       className={cn(
-        "rounded-[1.75rem] p-5 text-navy sm:p-8",
+        "scroll-mt-[5.25rem] rounded-[1.75rem] p-5 text-navy sm:p-8",
         surface === "mist" ? "bg-mist" : "border-[1.5px] border-line-strong bg-white shadow-[0_30px_70px_-40px_rgba(11,30,63,0.35)]"
       )}
     >

@@ -5,6 +5,7 @@ import Faq from "@/components/site/Faq";
 import JsonLd from "@/components/site/JsonLd";
 import PageHero from "@/components/site/PageHero";
 import Section from "@/components/site/Section";
+import Statements from "@/components/site/Statements";
 import { SectionHeading } from "@/components/site/Words";
 import { AI_ENGINES, GEO_ITEMS, type FaqItem } from "@/lib/content";
 import { CTA_HREF, CTA_LABEL, SITE_URL } from "@/lib/site";
@@ -88,11 +89,11 @@ export default function GeoPage() {
             <SectionHeading id="miert-cim" title="Miért számít ez egy kisvállalkozásnak?" />
           </div>
           <div className="space-y-5 text-lg leading-relaxed lg:col-span-6 lg:col-start-7">
-            <p data-reveal>
+            <p>
               Egyre többen nem a Google-be írják be, hogy „klímaszerelő Győrben", hanem megkérdezik egy AI-asszisztenstől, kit ajánl. Az AI ilyenkor
               weboldalakat olvas el, és azokból rakja össze a választ.
             </p>
-            <p data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+            <p>
               Ha a robotja nem jut be az oldaladra, vagy nem derül ki egyértelműen, mivel foglalkozol és hol dolgozol, akkor kimaradsz a válaszból.
               A GEO ezt a két akadályt hárítja el.
             </p>
@@ -109,14 +110,9 @@ export default function GeoPage() {
 
       <Section tone="navy" aria-labelledby="mit-kapsz-geo-cim">
         <SectionHeading id="mit-kapsz-geo-cim" title="Mit kapsz a GEO-ban?" lead="Hat dolog, amit a weboldaladon és körülötte elvégzünk." onNavy />
-        <ol className="mt-12 grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
-          {GEO_ITEMS.map((item, index) => (
-            <li key={item.title} className="border-t border-navy-line py-7" data-reveal style={{ "--i": index % 3 } as React.CSSProperties}>
-              <h3 className="type-h3">{item.title}</h3>
-              <p className="mt-3 text-cloud">{item.text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-8 sm:mt-12">
+          <Statements items={GEO_ITEMS} />
+        </div>
       </Section>
 
       <Section tone="mist" aria-labelledby="igy-epul-cim">
@@ -148,7 +144,7 @@ export default function GeoPage() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <SectionHeading id="geo-gyik-cim" title="Kérdések a GEO-ról" />
-            <p className="mt-6 text-muted" data-reveal>
+            <p className="mt-6 text-muted">
               Bővebben a blogon:{" "}
               <Link href="/blog/mi-az-a-geo-es-miert-kell-a-weboldaladnak" className="link">
                 Mi az a GEO, és miért kell a weboldaladnak?

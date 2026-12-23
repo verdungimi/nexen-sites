@@ -59,7 +59,7 @@ export default function FaqPage() {
         <div className="mt-10">
           <ComparisonTable comparison={CUSTOM_VS_WORDPRESS} />
         </div>
-        <h2 className="type-h2 mt-16 max-w-3xl" data-reveal>
+        <h2 className="type-h2 mt-16 max-w-3xl">
           Landing oldal vagy többoldalas weboldal?
         </h2>
         <div className="mt-10">

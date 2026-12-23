@@ -24,11 +24,11 @@ export default function ContactPage() {
         answer={`A Nexen Sitest telefonon a ${CONTACT.phone} számon éred el, ${CONTACT.hours} között, e-mailben pedig a ${CONTACT.email} címen. A kapcsolattartó ${CONTACT.person}. Az egész országban dolgozunk, online, a székhelyünk Kecskeméten van. Ha weboldalt szeretnél, a leggyorsabb út az ingyenes demo kérése.`}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={`tel:${CONTACT.phoneHref}`} size="lg">
-            Hívás: {CONTACT.phone}
-          </ButtonLink>
-          <ButtonLink href={CTA_HREF} size="lg" variant="outlineOnNavy">
+          <ButtonLink href={CTA_HREF} size="lg">
             {CTA_LABEL}
+          </ButtonLink>
+          <ButtonLink href={`tel:${CONTACT.phoneHref}`} size="lg" variant="outlineOnNavy">
+            Hívás: {CONTACT.phone}
           </ButtonLink>
         </div>
       </PageHero>
@@ -36,10 +36,10 @@ export default function ContactPage() {
       <Section aria-labelledby="elerhetoseg-cim">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6 lg:pr-8">
-            <h2 id="elerhetoseg-cim" className="type-h2" data-reveal>
+            <h2 id="elerhetoseg-cim" className="type-h2">
               Elérhetőségek
             </h2>
-            <dl className="mt-8 border-b border-line" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+            <dl className="mt-8 border-b border-line">
               <div className={rowClass}>
                 <dt className="text-muted">Telefon</dt>
                 <dd className={valueClass}>
@@ -73,7 +73,7 @@ export default function ContactPage() {
                 <dd className={valueClass}>{LEGAL.address}</dd>
               </div>
             </dl>
-            <p className="mt-6 text-muted" data-reveal style={{ "--i": 2 } as React.CSSProperties}>
+            <p className="mt-6 text-muted">
               Megtalálsz minket a{" "}
               <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="link">
                 Facebookon

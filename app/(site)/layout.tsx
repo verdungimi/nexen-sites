@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
 import "./site.css";
+import "@/components/site/sketch.css";
 import Analytics from "@/components/site/Analytics";
 import CookieBanner from "@/components/site/CookieBanner";
 import Footer from "@/components/site/Footer";
@@ -64,7 +65,10 @@ export const metadata: Metadata = {
   },
   category: "Weboldalkészítés",
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
     // Route groups make Next hash file-based metadata routes (see app/(site)/apple-icon.tsx)
     apple: [{ url: "/apple-icon-12o0cb", sizes: "180x180", type: "image/png" }],
   },

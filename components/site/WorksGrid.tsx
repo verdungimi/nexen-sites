@@ -1,27 +1,11 @@
-import { WORKS, WORK_PLACEHOLDER_COUNT } from "@/lib/works";
+import { WORKS } from "@/lib/works";
 import { BrowserFrame, PhoneFrame } from "./DeviceFrame";
 
-/**
- * Finished client sites in device frames. While lib/works.ts is empty the frames are marked
- * placeholders, so nothing invented is ever shown as real work.
- */
+/** Finished client sites in device frames. Renders nothing while lib/works.ts is empty. */
 export default function WorksGrid({ limit }: { limit?: number }) {
   const works = limit ? WORKS.slice(0, limit) : WORKS;
 
-  if (works.length === 0) {
-    const count = limit ? Math.min(limit, WORK_PLACEHOLDER_COUNT) : WORK_PLACEHOLDER_COUNT;
-    return (
-      <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: count }, (_, index) => (
-          <li key={index} data-reveal style={{ "--i": index } as React.CSSProperties}>
-            <BrowserFrame placeholder="[IMI: elkészült munka képernyőképe]" />
-            <p className="mt-4 font-display text-xl font-semibold">[IMI: az ügyfél neve]</p>
-            <p className="mt-1 text-muted">[IMI: mivel foglalkozik, és mi volt az oldal dolga]</p>
-          </li>
-        ))}
-      </ul>
-    );
-  }
+  if (works.length === 0) return null;
 
   return (
     <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">

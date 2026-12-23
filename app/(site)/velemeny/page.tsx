@@ -6,19 +6,27 @@ import { CONTACT, GOOGLE_REVIEW_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Írj véleményt a Nexen Sitesról",
-  description: "Ha dolgoztunk együtt, kérünk, írd meg a véleményed a Google-ön. Két perc, és sokat segít.",
+  description: "Ha dolgoztunk együtt, kérünk, írd meg a véleményed. Két perc, és sokat segít.",
   alternates: { canonical: "/velemeny" },
   // A link sent to existing clients, not a page to rank
   robots: { index: false, follow: true },
 };
 
-const STEPS = [
+const GOOGLE_STEPS = [
   "Koppints a gombra, megnyílik a Google értékelő ablaka.",
   "Válaszd ki, hány csillagot adsz.",
   "Írd le pár mondatban, milyen volt velünk dolgozni, és mit készítettünk neked.",
 ];
 
-/** Short page that takes existing clients to the Google review form. */
+const EMAIL_STEPS = [
+  "Koppints a gombra, megnyílik egy új levél.",
+  "Írd le pár mondatban, mit készítettünk neked, és milyen volt velünk dolgozni.",
+  "Írd bele azt is, megmutathatjuk-e másoknak a neveddel együtt.",
+];
+
+const STEPS = GOOGLE_REVIEW_URL ? GOOGLE_STEPS : EMAIL_STEPS;
+
+/** Short page that takes existing clients to the Google review form (or to an e-mail while there is no Google link). */
 export default function ReviewPage() {
   return (
     <section className="on-navy bg-navy pb-20 pt-10 text-white sm:pb-28 sm:pt-16">
@@ -30,8 +38,8 @@ export default function ReviewPage() {
         </div>
         <h1 className="type-h1 mt-6">Elmondanád, milyen volt velünk dolgozni?</h1>
         <p className="type-lead mt-6 text-cloud">
-          Egy Google-értékelés két perc, nekünk pedig sokat segít: ebből látják mások, hogy valódi ügyfeleknek dolgozunk. Az őszinte véleményedet
-          kérjük, akkor is, ha valamin javítanál.
+          {GOOGLE_REVIEW_URL ? "Egy Google-értékelés" : "Pár sor"} két perc, nekünk pedig sokat segít: ebből látják mások, milyen velünk dolgozni. Az őszinte
+          véleményedet kérjük, akkor is, ha valamin javítanál.
         </p>
 
         <ol className="mt-10 border-b border-navy-line">
@@ -51,9 +59,9 @@ export default function ReviewPage() {
               Megírom a véleményem a Google-ön
             </ButtonLink>
           ) : (
-            <p className="rounded-2xl border-[1.5px] border-dashed border-cloud/70 p-5 font-semibold">
-              [IMI: ide kerül a Google cégprofil értékelő linkje. Add meg a NEXT_PUBLIC_GOOGLE_REVIEW_URL környezeti változóban, és megjelenik a gomb.]
-            </p>
+            <ButtonLink href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Vélemény a Nexen Sitesról")}`} size="lg" className="w-full sm:w-auto">
+              Megírom e-mailben
+            </ButtonLink>
           )}
         </div>
 

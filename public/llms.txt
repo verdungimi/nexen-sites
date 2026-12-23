@@ -19,12 +19,11 @@
 
 ## Oldalak
 
-- [Főoldal](https://nexensites.hu/): az ingyenes demo ajánlata, munkák, folyamat, csomagok, kérdéssor, gyakori kérdések
+- [Főoldal](https://nexensites.hu/): az ingyenes demo ajánlata, folyamat, csomagok, kérdéssor, gyakori kérdések
 - [Ingyenes demo](https://nexensites.hu/demo): öt kérdés és egy rövid űrlap a demo kéréséhez
 - [Csomagok](https://nexensites.hu/packages): Bemutatkozó oldal, Céges weboldal, Növekedési csomag, havi gondozás
 - [GEO](https://nexensites.hu/geo): mit tartalmaz az AI-keresőkre optimalizálás
 - [Folyamat](https://nexensites.hu/folyamat): a kérdéssortól az élesítésig, hat lépésben
-- [Munkáink](https://nexensites.hu/portfolio): elkészült weboldalak
 - [Rólunk](https://nexensites.hu/rolunk): ki, mit, kinek, hol, mennyi idő alatt, hogyan
 - [Gyakori kérdések](https://nexensites.hu/gyik): demo, határidő, fizetés, GEO, egyedi kód vagy WordPress
 - [Blog](https://nexensites.hu/blog): írások weboldalról, keresőkről, AI-ról és árakról

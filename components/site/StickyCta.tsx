@@ -7,6 +7,9 @@ import { Phone } from "lucide-react";
 import { CONTACT, CTA_HREF, CTA_LABEL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+/** Pages for people who are already clients or have just asked for a demo */
+const NO_CTA_PAGES = ["/thank-you", "/velemeny"];
+
 /**
  * Sticky call-to-action bar on phones. It appears after the first screen and steps aside while a form
  * or the quiz is on screen, so it never covers the fields the visitor is filling in.
@@ -42,9 +45,9 @@ export default function StickyCta() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  // On the pages that have the quiz, the button scrolls to it instead of leaving the page
-  const href = pathname === "/" || pathname === "/demo" ? "#kerdessor" : CTA_HREF;
-  const shown = pastHero && !formVisible;
+  // On /demo the quiz is on the first screen, so the button scrolls back to it. Everywhere else it opens /demo.
+  const href = pathname === "/demo" ? "#kerdessor" : CTA_HREF;
+  const shown = pastHero && !formVisible && !NO_CTA_PAGES.includes(pathname);
 
   return (
     <div

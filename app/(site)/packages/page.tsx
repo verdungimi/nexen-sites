@@ -5,7 +5,7 @@ import ComparisonTable from "@/components/site/ComparisonTable";
 import JsonLd from "@/components/site/JsonLd";
 import PageHero from "@/components/site/PageHero";
 import Section from "@/components/site/Section";
-import { CareBand, InEveryPackage, TierCards } from "@/components/site/Tiers";
+import { CareBand, InEveryPackage, TierList } from "@/components/site/Tiers";
 import { SectionHeading } from "@/components/site/Words";
 import { CARE, LANDING_VS_MULTI, NO_PRICE_NOTE, TIERS, WEBSHOP_NOTE } from "@/lib/content";
 import { CTA_HREF, CTA_LABEL, SITE_URL } from "@/lib/site";
@@ -60,15 +60,15 @@ export default function PackagesPage() {
       <Section aria-labelledby="csomagok-cim">
         <SectionHeading id="csomagok-cim" title="Melyik csomag való neked?" lead={NO_PRICE_NOTE} />
         <div className="mt-12">
-          <TierCards headingLevel="h3" />
+          <TierList />
           <div id="havi-gondozas" className="scroll-mt-28">
             <CareBand />
           </div>
         </div>
-        <p className="measure mt-8 text-muted" data-reveal>
+        <p className="measure mt-8 text-muted">
           {WEBSHOP_NOTE}
         </p>
-        <p className="measure mt-3 text-muted" data-reveal>
+        <p className="measure mt-3 text-muted">
           Nem tudod, melyik kell? A{" "}
           <Link href="/demo#kerdessor" className="link">
             kérdéssor

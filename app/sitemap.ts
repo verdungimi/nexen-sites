@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS, postUpdated } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
+import { HAS_WORKS } from "@/lib/works";
 
 type ChangeFrequency = MetadataRoute.Sitemap[number]["changeFrequency"];
 
 /** Date of the last content change of the static pages (the 2026 rebuild). Update when their copy changes. */
-const STATIC_UPDATED = "2026-11-10";
+const STATIC_UPDATED = "2026-12-23";
 
 const STATIC_ROUTES: { path: string; changeFrequency: ChangeFrequency; priority: number }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
@@ -13,7 +14,7 @@ const STATIC_ROUTES: { path: string; changeFrequency: ChangeFrequency; priority:
   { path: "/packages", changeFrequency: "monthly", priority: 0.9 },
   { path: "/geo", changeFrequency: "monthly", priority: 0.8 },
   { path: "/folyamat", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/portfolio", changeFrequency: "monthly", priority: 0.7 },
+  ...(HAS_WORKS ? [{ path: "/portfolio", changeFrequency: "monthly" as const, priority: 0.7 }] : []),
   { path: "/rolunk", changeFrequency: "monthly", priority: 0.7 },
   { path: "/gyik", changeFrequency: "monthly", priority: 0.7 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },

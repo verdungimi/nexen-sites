@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { ButtonLink } from "@/components/site/Button";
 import PageHero from "@/components/site/PageHero";
 import Section from "@/components/site/Section";
@@ -6,6 +7,7 @@ import { SectionHeading } from "@/components/site/Words";
 import WorksGrid from "@/components/site/WorksGrid";
 import { INDUSTRIES } from "@/lib/content";
 import { CTA_HREF, CTA_LABEL } from "@/lib/site";
+import { HAS_WORKS } from "@/lib/works";
 
 export const metadata: Metadata = {
   title: "Munkáink: elkészült weboldalak",
@@ -15,6 +17,9 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioPage() {
+  // Temporary redirect, so the address keeps its place in search until there is approved work to show
+  if (!HAS_WORKS) redirect("/");
+
   return (
     <>
       <PageHero

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { CONTACT, CTA_HREF, CTA_LABEL, FOOTER_GROUPS, LEGAL } from "@/lib/site";
-import { ButtonLink } from "./Button";
 import Container from "./Container";
 import CookieSettingsButton from "./CookieSettingsButton";
 import { LogoStatic } from "./Logo";
@@ -16,12 +15,12 @@ export default function Footer() {
               Egyedi kódú weboldalak kis- és középvállalkozásoknak, az egész országban. Előbb megnézed az ingyenes demót,
               és csak akkor fizetsz, ha tetszik.
             </p>
-            <ButtonLink href={CTA_HREF} className="mt-7">
+            <Link href={CTA_HREF} className="link link-block mt-3">
               {CTA_LABEL}
-            </ButtonLink>
+            </Link>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8 lg:pl-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-8 lg:pl-8">
             {FOOTER_GROUPS.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <h2 className="font-bold">{group.title}</h2>

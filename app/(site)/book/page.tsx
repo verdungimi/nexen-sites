@@ -24,7 +24,7 @@ export default function BookingPage() {
       <Section aria-labelledby="foglalas-cim">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <h2 id="foglalas-cim" className="type-h2" data-reveal>
+            <h2 id="foglalas-cim" className="type-h2">
               Mire jó a konzultáció?
             </h2>
             <ul className="mt-6 space-y-4 text-muted" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
@@ -32,7 +32,7 @@ export default function BookingPage() {
               <li>Ha webshopról vagy nagyobb, egyedi igényről van szó.</li>
               <li>Ha a meglévő oldalad újratervezéséről beszélnél.</li>
             </ul>
-            <p className="mt-8" data-reveal style={{ "--i": 2 } as React.CSSProperties}>
+            <p className="mt-8">
               Gyorsabb út:{" "}
               <Link href="/demo" className="link">
                 kérd az ingyenes demót
