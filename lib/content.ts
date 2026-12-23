@@ -287,7 +287,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         question: "Hogyan érlek el titeket?",
         answer:
-          "Telefonon a +36 70 576 7845 számon, hétfőtől péntekig 9 és 18 óra között, vagy e-mailben a verdung.imi@gmail.com címen. A kapcsolattartó Verdung Imre.",
+          "Telefonon bármikor a +36 70 576 7845 számon, vagy e-mailben a verdung.imi@gmail.com címen. A kapcsolattartó Verdung Imre.",
       },
     ],
   },

@@ -190,7 +190,7 @@ export default function PrivacyPage() {
 
       <h2>7. Kapcsolat</h2>
       <p>
-        Az adatkezeléssel kapcsolatos kérdéseiddel itt érsz el minket: {email}, {phone} ({CONTACT.hours}).
+        Az adatkezeléssel kapcsolatos kérdéseiddel itt érsz el minket: {email}, {phone}.
       </p>
     </LegalPage>
   );

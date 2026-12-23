@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ADMIN_EMAIL, formatLeadConfirmation, formatLeadEmail, sendEmail } from "@/lib/email";
+import { ADMIN_EMAIL, flagFastSubmit, formatLeadConfirmation, formatLeadEmail, sendEmail } from "@/lib/email";
 import { saveLead } from "@/lib/leads";
 import { recommendPackage, isQuizComplete, sanitizeQuizAnswers } from "@/lib/quiz";
-import { allowRequest, asString, clientIp, looksLikeBot, sanitizeUtm } from "@/lib/spam";
+import { allowRequest, asString, clientIp, isFastSubmit, looksLikeBot, sanitizeUtm } from "@/lib/spam";
 import { sanitizeString, validateLeadData } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -38,6 +38,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, errors: validation.errors }, { status: 400 });
     }
 
+    const fast = isFastSubmit(data);
     const answers = sanitizeQuizAnswers(data.answers);
     const page = sanitizeString(asString(data.page, 200));
     const utm = sanitizeUtm(data.utm);
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
       }),
       (async () => {
         const content = formatLeadEmail({ ...lead, answers, page, utm });
-        return sendEmail({ to: ADMIN_EMAIL, replyTo: lead.email, ...content });
+        return sendEmail({ to: ADMIN_EMAIL, replyTo: lead.email, ...(fast ? flagFastSubmit(content) : content) });
       })(),
     ]);
 
@@ -69,6 +70,8 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       );
     }
+
+    if (fast) return NextResponse.json({ success: true, confirmed: false });
 
     // Best effort: needs EMAIL_FROM on a domain verified in Resend.
     const confirmation = formatLeadConfirmation(lead);

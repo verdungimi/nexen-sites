@@ -47,7 +47,7 @@ export default function ImprintPage() {
           <tr>
             <th scope="row">Telefon</th>
             <td>
-              <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a> ({CONTACT.hours})
+              <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a>
             </td>
           </tr>
           <tr>

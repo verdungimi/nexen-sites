@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ADMIN_EMAIL, formatContactEmail, sendEmail } from "@/lib/email";
+import { ADMIN_EMAIL, flagFastSubmit, formatContactEmail, sendEmail } from "@/lib/email";
 import { saveLead } from "@/lib/leads";
-import { allowRequest, asString, clientIp, looksLikeBot } from "@/lib/spam";
+import { allowRequest, asString, clientIp, isFastSubmit, looksLikeBot } from "@/lib/spam";
 import { sanitizeString, sanitizeText, validateContactData } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -38,9 +38,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, errors: validation.errors }, { status: 400 });
     }
 
+    const content = formatContactEmail(message);
     const [saved, email] = await Promise.all([
       saveLead({ source: "contact", ...message, page: "/kapcsolat" }),
-      sendEmail({ to: ADMIN_EMAIL, replyTo: message.email, ...formatContactEmail(message) }),
+      sendEmail({ to: ADMIN_EMAIL, replyTo: message.email, ...(isFastSubmit(data) ? flagFastSubmit(content) : content) }),
     ]);
 
     if (!saved.saved && !email.success) {

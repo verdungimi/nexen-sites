@@ -199,7 +199,7 @@ export default function HomePage() {
               ))}
             </ul>
             <p className="mt-9 text-cloud">
-              Inkább beszélnél? Hívj {CONTACT.hours} között:{" "}
+              Inkább beszélnél? Bármikor hívhatsz:{" "}
               <a href={`tel:${CONTACT.phoneHref}`} className="link whitespace-nowrap">
                 {CONTACT.phone}
               </a>

@@ -132,7 +132,7 @@ export default function DemoPage() {
               lead="Ha nem töltenéd ki a kérdéssort, elég az elérhetőséged. Egy napon belül jelentkezünk a demóval."
             />
             <p className="mt-8 text-muted">
-              Inkább beszélnél? Hívj {CONTACT.hours} között:{" "}
+              Inkább beszélnél? Bármikor hívhatsz:{" "}
               <a href={`tel:${CONTACT.phoneHref}`} className="link whitespace-nowrap">
                 {CONTACT.phone}
               </a>
