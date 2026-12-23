@@ -14,19 +14,11 @@
 - Ellenőrzés production builden (2026-12-23): 24 oldal, nincs hibás link vagy horgony; mobil LCP lassú 4G-n 1,7–2,1 mp, CLS 0; kontraszt mindenhol legalább 4,5; Lighthouse mobil akadálymentesség és SEO 100 a főoldalon és a /demo oldalon; űrlapok tesztadattal, e-mail és adatbázis nélkül.
 - Minden cikknek van megosztási képe, a régi kalkulátorra mutató link javítva.
 
+- Imi döntései (2026-12-23): webshopot nem készítünk, minden említése kikerült az oldalról; a régi `/termekek` és `/zoldhaz-energy` oldal törölve; az ÁSZF jó; az e-mail-cím marad; Google-értékelő link most nem kell; a munkák egyelőre rejtve maradnak. Élesítés jóváhagyva.
+
 ## Következő lépés
 
-- Imi megnézi az oldalt. Igen után: push, Vercel-előnézet, ott egy próbaküldés valódi kulcsokkal (e-mail és adatbázis), aztán élesítés.
-- Külön ágon, élesítés után: Next.js 14 frissítése (támogatása 2025 októberében lejárt).
-
-## Imi döntésére vár
-
-- Melyik szerződött ügyfél kerülhet ki a Munkáink oldalra (név és engedély kell).
-- Google-értékelő link (`NEXT_PUBLIC_GOOGLE_REVIEW_URL`, lásd `.env.example`). Addig a `/velemeny` oldal e-mailt kínál.
-- Webshophoz ajánlott csomag a kvízben (`lib/quiz.ts`).
-- Jogi szövegek átnézése: ÁSZF, adatkezelés, sütik, impresszum.
-- Push, előnézet, élesítés.
-- A piaci ársávokat bemutató blogcikk maradjon-e (saját ár nincs benne).
-- Cloudflare az éles oldalon kitiltja az AI-robotokat, miközben a GEO-oldal a beengedésüket ígéri.
-- `/termekek` és `/zoldhaz-energy`: régi, nyilvános oldalak, nem nyúltunk hozzájuk.
-- Gmail-cím vagy saját domaines e-mail-cím legyen-e kiírva.
+- Külön ágon: Next.js 14 frissítése (támogatása 2025 októberében lejárt).
+- Munkák: ha Imi megnevezi az ügyfelet és megvan az engedély, `lib/works.ts`.
+- Cloudflare: az AI-robotok (GPTBot, ClaudeBot) tiltásának feloldása a Cloudflare felületén.
+- Google Analytics és Meta Pixel azonosító, ha indul a hirdetés.

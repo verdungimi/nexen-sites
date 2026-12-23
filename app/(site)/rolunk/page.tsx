@@ -20,7 +20,7 @@ const FACTS: { term: string; detail: React.ReactNode }[] = [
   {
     term: "Mit",
     detail:
-      "Egyedi kódból (Next.js) épített weboldalakat: egyoldalas bemutatkozó és landing oldalt, többoldalas céges weboldalt, webshopot. Meglévő weboldal újratervezését is vállaljuk. Minden csomag része a szövegírás, a keresőoptimalizálás (SEO) alapjai és a GEO, vagyis az AI-keresőkre optimalizálás.",
+      "Egyedi kódból (Next.js) épített weboldalakat: egyoldalas bemutatkozó és landing oldalt, valamint többoldalas céges weboldalt. Meglévő weboldal újratervezését is vállaljuk. Minden csomag része a szövegírás, a keresőoptimalizálás (SEO) alapjai és a GEO, vagyis az AI-keresőkre optimalizálás.",
   },
   {
     term: "Kinek",

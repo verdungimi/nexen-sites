@@ -77,11 +77,11 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
     title: "Mennyibe kerül egy weboldal Magyarországon 2026-ban?",
     seoTitle: "Mennyibe kerül egy weboldal 2026-ban?",
     excerpt:
-      "Általános ársávok a magyar piacról: landing oldal, bemutatkozó oldal, céges weboldal, webshop. Mitől függ az ár, és mit kérdezz az ajánlatkérés előtt.",
+      "Általános ársávok a magyar piacról: landing oldal, bemutatkozó oldal, céges weboldal. Mitől függ az ár, és mit kérdezz az ajánlatkérés előtt.",
     date: "2026-11-10",
-    keywords: ["weboldal készítés árak", "mennyibe kerül egy weboldal", "weboldal ár 2026", "webshop készítés ár", "landing oldal ár"],
+    keywords: ["weboldal készítés árak", "mennyibe kerül egy weboldal", "weboldal ár 2026", "landing oldal ár"],
     content: `
-<p>Egy weboldal ára Magyarországon 2026-ban nagyjából 90 ezer forinttól több millió forintig terjed. Egy landing oldal jellemzően 90–250 ezer, egy többoldalas céges weboldal 250–700 ezer, egy webshop 300–900 ezer forint, összetett esetben ennél jóval több. A különbséget a terjedelem, az egyedi tervezés és az adja, hogy ki írja a szöveget.</p>
+<p>Egy weboldal ára Magyarországon 2026-ban nagyjából 90 ezer forinttól több millió forintig terjed. Egy landing oldal jellemzően 90–250 ezer, egy többoldalas céges weboldal 250–700 ezer forint, összetett esetben ennél jóval több. A különbséget a terjedelem, az egyedi tervezés és az adja, hogy ki írja a szöveget.</p>
 
 <h2>Honnan vannak ezek a számok?</h2>
 <p>Több hazai weboldalkészítő nyilvánosan közzétett, 2026-os árlistáját néztük át 2026 novemberében. A sávok tájékoztató jellegűek: nem hivatalos statisztika, hanem annak összefoglalása, amit a készítők maguk kiírnak. A Nexen Sites saját árát ez a cikk szándékosan nem tartalmazza, mert nálunk az ár a demo után, írásos ajánlatban szerepel.</p>
@@ -93,7 +93,6 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <tr><th>Landing oldal</th><td>kb. 90–250 ezer Ft</td><td>Egy szolgáltatás vagy kampány, egyetlen cél</td></tr>
 <tr><th>Bemutatkozó oldal</th><td>kb. 150–350 ezer Ft</td><td>Néhány oldalas, egyszerű online jelenlét</td></tr>
 <tr><th>Többoldalas céges weboldal</th><td>kb. 250–700 ezer Ft</td><td>Több szolgáltatás, referenciák, komolyabb keresőoptimalizálás</td></tr>
-<tr><th>Webshop</th><td>kb. 300–900 ezer Ft, összetett esetben milliós</td><td>Online értékesítés fizetéssel és szállítással</td></tr>
 </tbody>
 </table>
 <p>A piacon ennél olcsóbb és jóval drágább ajánlat is van. A legolcsóbbak jellemzően kész sablonra épülnek, a milliós tételek mögött többnyire nagyobb csapat és egyedi fejlesztés áll.</p>
@@ -103,7 +102,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <li><strong>Terjedelem.</strong> Egy egyoldalas landing és egy nyolc aloldalas céges weboldal között természetes a különbség: több szöveg, több tervezés, több tesztelés.</li>
 <li><strong>Sablon vagy egyedi.</strong> A kész sablonból összeállított oldal olcsóbb. Az egyedileg tervezett és megírt oldal drágább, cserébe nem hasonlít száz másikra.</li>
 <li><strong>Ki írja a szöveget.</strong> Sok ajánlat azt feltételezi, hogy a szöveget te adod. Ha a készítő írja, az munka, és benne kell lennie az árban.</li>
-<li><strong>Funkciók.</strong> Időpontfoglalás, webshop, többnyelvűség, egyedi kalkulátor: mind külön tétel lehet.</li>
+<li><strong>Funkciók.</strong> Időpontfoglalás, többnyelvűség, egyedi kalkulátor: mind külön tétel lehet.</li>
 <li><strong>Keresőoptimalizálás és mérés.</strong> Van, ahol az alapok az ár részei, van, ahol külön kell kérni.</li>
 </ul>
 
@@ -169,7 +168,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <p>Ha ezek megvannak, a 3 munkanap tartható, és a javítási körök sem húzódnak el.</p>
 
 <h2>Mit jelent a 3 munkanap, és mit nem?</h2>
-<p>A 3 munkanap az első működő, élő változatig tart. A javítási körök és az élesítés ezután jönnek, a te visszajelzéseid tempójában. Ha egy projekthez különleges funkció kell, például webáruház, többnyelvűség vagy egy külső rendszerrel való összekötés, az ütemezést a konzultáción külön megbeszéljük.</p>
+<p>A 3 munkanap az első működő, élő változatig tart. A javítási körök és az élesítés ezután jönnek, a te visszajelzéseid tempójában. Ha egy projekthez különleges funkció kell, például többnyelvűség vagy egy külső rendszerrel való összekötés, az ütemezést a konzultáción külön megbeszéljük.</p>
 
 <p>Ha szeretnéd tudni, hogyan nézne ki mindez a te cégednél, <a href="/book">foglalj konzultációt</a>. Előtte a teljes folyamatot is <a href="/folyamat">végignézheted</a>.</p>
 `,

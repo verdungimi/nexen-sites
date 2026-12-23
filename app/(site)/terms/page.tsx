@@ -39,7 +39,7 @@ export default function TermsPage() {
 
       <h2>3. A szolgáltatások</h2>
       <ul>
-        <li>egyedi kódból épített weboldal: egyoldalas bemutatkozó vagy landing oldal, többoldalas céges weboldal, webshop;</li>
+        <li>egyedi kódból épített weboldal: egyoldalas bemutatkozó vagy landing oldal, többoldalas céges weboldal;</li>
         <li>meglévő weboldal újratervezése;</li>
         <li>szövegírás a weboldalhoz;</li>
         <li>keresőoptimalizálási (SEO) alapbeállítások és a Google cégprofil rendbetétele;</li>

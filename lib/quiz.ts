@@ -51,7 +51,6 @@ export const QUIZ: readonly QuizQuestion[] = [
       { value: "hivas", label: "Több hívás és ajánlatkérés" },
       { value: "idopont", label: "Időpontfoglalás" },
       { value: "hitelesseg", label: "Hitelesség, ha rám keresnek" },
-      { value: "webshop", label: "Webshop" },
     ],
   },
   {
@@ -111,18 +110,8 @@ export interface Recommendation {
   reason: string;
 }
 
-/**
- * Recommended package with a one-sentence reason.
- * Undecided: which package the "Webshop" goal maps to. Until the user decides, a webshop gets its own result,
- * because none of the three packages covers it clearly.
- */
+/** Recommended package with a one-sentence reason. */
 export function recommendPackage(answers: QuizAnswers): Recommendation {
-  if (answers.goal === "webshop") {
-    return {
-      name: "Webshop",
-      reason: "Terméket adnál el online, ehhez webshop kell. A terjedelmét a termékeid száma adja.",
-    };
-  }
   if (answers.source === "hirdetes") {
     return {
       name: "Növekedési csomag",

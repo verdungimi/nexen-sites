@@ -52,10 +52,6 @@ const config: Config = {
         },
         moss: "rgb(var(--moss) / <alpha-value>)",
         rust: "rgb(var(--rust) / <alpha-value>)",
-        zoldhaz: {
-          dark: "#435936",
-          light: "#86FD22",
-        },
       },
       maxWidth: {
         site: "77.5rem",

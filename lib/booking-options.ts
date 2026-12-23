@@ -11,7 +11,6 @@ export const PURPOSE_OPTIONS = [
   { value: "new-site", label: "Új weboldal" },
   { value: "redesign", label: "A mostani oldal újratervezése" },
   { value: "landing", label: "Landing oldal" },
-  { value: "webshop", label: "Webshop" },
   { value: "geo", label: "GEO: AI-keresőkre optimalizálás" },
   { value: "unknown", label: "Még nem tudom" },
 ] as const satisfies readonly BookingOption[];

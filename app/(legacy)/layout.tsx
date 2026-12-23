@@ -3,8 +3,8 @@ import { Poppins, DM_Sans, Space_Grotesk } from "next/font/google";
 import "./legacy.css";
 import ConvexProviderWrapper from "@/components/ConvexProvider";
 
-// Root layout for pages outside the Nexen Sites design: the admin panel and
-// the Zöldház Energy client pages. Kept on the pre-redesign styles on purpose.
+// Root layout for the admin panel, which is outside the Nexen Sites design.
+// Kept on the pre-redesign styles on purpose.
 
 const poppins = Poppins({
   subsets: ["latin"],

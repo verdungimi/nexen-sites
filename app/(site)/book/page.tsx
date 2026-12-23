@@ -29,7 +29,7 @@ export default function BookingPage() {
             </h2>
             <ul className="mt-6 space-y-4 text-muted" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
               <li>Ha kérdésed van, mielőtt demót kérnél.</li>
-              <li>Ha webshopról vagy nagyobb, egyedi igényről van szó.</li>
+              <li>Ha nagyobb, egyedi igényről van szó.</li>
               <li>Ha a meglévő oldalad újratervezéséről beszélnél.</li>
             </ul>
             <p className="mt-8">

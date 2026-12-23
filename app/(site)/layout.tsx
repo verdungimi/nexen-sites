@@ -121,7 +121,7 @@ const BUSINESS_JSON_LD = {
     availableLanguage: "hu",
   },
   sameAs: [CONTACT.facebook],
-  knowsAbout: ["weboldalkészítés", "landing oldal", "webshop", "keresőoptimalizálás", "GEO", "Next.js"],
+  knowsAbout: ["weboldalkészítés", "landing oldal", "keresőoptimalizálás", "GEO", "Next.js"],
 };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {

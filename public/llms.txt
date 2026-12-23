@@ -5,7 +5,7 @@
 ## Alapadatok
 
 - Márkanév: Nexen Sites. Jogi háttér: Asztalos József Attiláné egyéni vállalkozó, 6000 Kecskemét, Arató utca 12., adószám: 91693307-1-23, nyilvántartási szám: 61722039
-- Mit készít: egyoldalas bemutatkozó és landing oldal, többoldalas céges weboldal, webshop, meglévő weboldal újratervezése. Egyedi kódból (Next.js), nem sablonból.
+- Mit készít: egyoldalas bemutatkozó és landing oldal, többoldalas céges weboldal, meglévő weboldal újratervezése. Egyedi kódból (Next.js), nem sablonból.
 - Minden csomag része: szövegírás, alap SEO-beállítások, GEO-alapok (AI-keresőkre optimalizálás), mérés beállítása
 - Kinek: kis- és középvállalkozások, szolgáltatók: építőipar és felújítás, épületgépészet (klíma, hőszivattyú), egészségügyi magánrendelések, ügyvédi, könyvelő- és mérnökirodák, tanácsadók
 - Hol: egész Magyarország, online. Székhely: Kecskemét.

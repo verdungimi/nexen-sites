@@ -7,7 +7,7 @@ import PageHero from "@/components/site/PageHero";
 import Section from "@/components/site/Section";
 import { CareBand, InEveryPackage, TierList } from "@/components/site/Tiers";
 import { SectionHeading } from "@/components/site/Words";
-import { CARE, LANDING_VS_MULTI, NO_PRICE_NOTE, TIERS, WEBSHOP_NOTE } from "@/lib/content";
+import { CARE, LANDING_VS_MULTI, NO_PRICE_NOTE, TIERS } from "@/lib/content";
 import { CTA_HREF, CTA_LABEL, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -66,9 +66,6 @@ export default function PackagesPage() {
           </div>
         </div>
         <p className="measure mt-8 text-muted">
-          {WEBSHOP_NOTE}
-        </p>
-        <p className="measure mt-3 text-muted">
           Nem tudod, melyik kell? A{" "}
           <Link href="/demo#kerdessor" className="link">
             kérdéssor

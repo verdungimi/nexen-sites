@@ -158,9 +158,6 @@ export const CARE = {
   features: ["Frissítés", "Biztonság figyelése", "Sebesség ellenőrzése", "Kisebb módosítások"],
 };
 
-export const WEBSHOP_NOTE =
-  "Webshopot is építünk. A terjedelme a termékek számától és a fizetési, szállítási igényektől függ, ezért erre a demo után adunk egyedi ajánlatot.";
-
 export const NO_PRICE_NOTE =
   "Árat nem írunk ki, mert a terjedelem cégenként más. Előbb megkapod az ingyenes demót, utána írásos ajánlatot adunk a pontos tartalommal.";
 
