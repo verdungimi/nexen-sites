@@ -1,8 +1,16 @@
 // Single source of the blog posts. The list page, the post pages and the sitemap all read from here.
 // `content` is plain HTML (p, h2, h3, ul/li, strong, a). Styling comes from `.prose-nexen`.
 
+/** Groups of the list page, in the order they appear */
+export const BLOG_TOPICS = [
+  { id: "tervezes", title: "Tervezés és folyamat" },
+  { id: "arak", title: "Árak és ajánlatok" },
+  { id: "keresok", title: "Keresők és AI" },
+] as const;
+
 export interface BlogPost {
   slug: string;
+  topic: (typeof BLOG_TOPICS)[number]["id"];
   title: string;
   /** Shorter text for the <title> tag (the site adds " | Nexen Sites", so keep this under ~44 characters) */
   seoTitle?: string;
@@ -19,7 +27,139 @@ export interface BlogPost {
 
 const POSTS: Omit<BlogPost, "readMinutes">[] = [
   {
+    slug: "mit-keszits-elo-weboldal-keszites-elott",
+    topic: "tervezes",
+    title: "Mit készíts elő, mielőtt weboldalt rendelsz?",
+    seoTitle: "Mit készíts elő weboldal rendelése előtt?",
+    excerpt:
+      "Logó, képek, szakmai adatok, domain-hozzáférés és egy döntéshozó. Lista arról, mit gyűjts össze, hogy a weboldalad ne az anyagokra várjon.",
+    date: "2026-12-24",
+    keywords: ["weboldal készítés előkészítés", "mi kell egy weboldalhoz", "weboldal készítés folyamata", "domain hozzáférés"],
+    content: `
+<p>Egy céges weboldalhoz öt dolgot érdemes előre összeszedni: a logódat, a képeidet, a szolgáltatásaid pontos adatait, a domain és a tárhely hozzáférését, és annak a nevét, aki a végén rábólint. Kész szöveg nem kell hozzá, ha a készítő írja. Ha ez az öt megvan, a munka nem az anyagokra vár.</p>
+
+<h2>Mi kell a legelején?</h2>
+<p>Az első beszélgetéshez elég, ha három kérdésre tudod a választ:</p>
+<ul>
+<li><strong>Mit szeretnél többet eladni?</strong> Nem mindent egyszerre, hanem azt az egy-két szolgáltatást, amiből a legtöbb jó munkád van.</li>
+<li><strong>Kinek?</strong> Lakossági ügyfélnek, cégnek, egy városban vagy az egész országban.</li>
+<li><strong>Mit tegyen a látogató az oldalon?</strong> Hívjon fel, kérjen ajánlatot, vagy hagyja meg a számát.</li>
+</ul>
+<p>Ezekből már látszik, elég-e egyetlen oldal, vagy több aloldal kell. Ha ebben bizonytalan vagy, segít a <a href="/blog/landing-page-vagy-tobb-oldalas-weboldal-melyiket-valasszam">landing page és a többoldalas weboldal összehasonlítása</a>.</p>
+
+<h2>Milyen képek kellenek?</h2>
+<p>A saját képeid többet érnek, mint a vásárolt fotók, akkor is, ha telefonnal készültek. Az ügyfél a te munkádat, a te csapatodat és a te gépeidet akarja látni.</p>
+<ul>
+<li>Az eredeti fájlt küldd el, ne a Facebookról vagy Messengerről visszamentett képet. Azok tömörítettek, nagyban életlenek.</li>
+<li>Természetes fényben, vízszintesen és függőlegesen is fotózz.</li>
+<li>Ha van előtte-utána párod, azt mindenképp tedd bele.</li>
+<li>Akinek felismerhető az arca, attól előbb kérj hozzájárulást.</li>
+</ul>
+
+<h2>Mit írj össze a szolgáltatásaidról?</h2>
+<p>Megfogalmazni nem kell, vázlatpontokban is jó. Szolgáltatásonként ezt érdemes leírni:</p>
+<ul>
+<li>mi tartozik bele, és mi nem,</li>
+<li>hol vállalod, és nagyjából mennyi idő alatt,</li>
+<li>hogyan zajlik a munka az első hívástól az átadásig,</li>
+<li>melyik három kérdést teszik fel a leggyakrabban az ügyfeleid.</li>
+</ul>
+<p>Az utolsó pont a leghasznosabb. Amit telefonon hetente elmondasz, arra az oldalnak is válaszolnia kell. Csak olyan számot és adatot írj le, ami igaz, és amit meg tudsz mutatni, ha rákérdeznek.</p>
+
+<h2>Miért fontos, kinek a nevén van a domain?</h2>
+<p>A domain az oldalad címe, például cegneved.hu. Ha egy korábbi készítő a saját nevére vagy a saját fiókjába vette, az új oldalhoz tőle kell engedélyt kérned. Ezt jobb előre rendezni, mint az élesítés napján.</p>
+<table>
+<thead><tr><th>Mi kell?</th><th>Hol keresd?</th></tr></thead>
+<tbody>
+<tr><th>Domain</th><td>A domain éves számláján szerepel a szolgáltató neve. Nála kérdezd meg, ki a domain használója.</td></tr>
+<tr><th>Tárhely</th><td>A tárhelyszámlán vagy a régi készítő levelei között.</td></tr>
+<tr><th>Google cégprofil</th><td>Abban a Google-fiókban, amelyikkel a cégedet a térképre feltették.</td></tr>
+<tr><th>Mérés</th><td>Ha volt Google Analytics a régi oldalon, kérj hozzá tulajdonosi jogot.</td></tr>
+</tbody>
+</table>
+<p>Jelszót ne küldj e-mailben. A legtöbb szolgáltatónál külön hozzáférést lehet adni, amit később egy kattintással visszavonsz.</p>
+
+<h2>Ki döntsön a végén?</h2>
+<p>Egy ember. Kérd ki a kollégáid véleményét, de a visszajelzést egyvalaki szedje össze egyetlen listába. Ha hárman három külön levélben kérnek három különböző dolgot, a módosítási körök erre mennek el.</p>
+
+<h2>Rövid lista, amit kipipálhatsz</h2>
+<ul>
+<li>Logó, lehetőleg vektoros fájlban (SVG, PDF vagy AI)</li>
+<li>Tíz-húsz saját kép eredeti méretben</li>
+<li>Szolgáltatások vázlatpontokban, a gyakori kérdésekkel</li>
+<li>Pontos cégadatok: név, cím, adószám, telefonszám, e-mail-cím</li>
+<li>Domain, tárhely és Google cégprofil hozzáférése</li>
+<li>Egy név: ki hagyja jóvá az oldalt</li>
+</ul>
+
+<h2>És ha még semmi nincs meg?</h2>
+<p>Attól még elindulhatsz. Nálunk az <a href="/demo">ingyenes demóhoz</a> elég öt kérdésre válaszolni és megadni az elérhetőséged. A szövegeket mi írjuk, a domainnél és a tárhelynél pedig segítünk. A fenti lista akkor kell, ha a demo tetszett, és szerződünk: a három munkanap attól számít, hogy az anyagok megérkeztek. A teljes menetét a <a href="/folyamat">folyamat oldalon</a> találod.</p>
+`,
+  },
+  {
+    slug: "mikor-erdemes-lecserelni-a-regi-weboldalt",
+    topic: "tervezes",
+    title: "Mikor érdemes lecserélni a régi weboldaladat?",
+    seoTitle: "Mikor cseréld le a régi weboldalad?",
+    excerpt:
+      "Nem attól rossz egy weboldal, hogy régi. Hat jel, hogy tényleg cserélni kell, mikor elég javítani, és mire figyelj, hogy a Google-ben ne vessz el.",
+    date: "2026-12-24",
+    keywords: ["weboldal csere", "weboldal újratervezés", "régi weboldal felújítása", "weboldal átirányítás"],
+    content: `
+<p>Akkor érdemes lecserélni a weboldaladat, ha telefonon nehezen használható, ha már nem azt mutatja, amit ma csinálsz, vagy ha senki nem tudja biztonságosan frissíteni. A kora önmagában nem ok. Ha az oldal gyors, érthető, és hoznak rajta megkeresést, elég javítani rajta.</p>
+
+<h2>Hat jel, hogy cserélni kell</h2>
+<h3>1. Telefonon nagyítani kell</h3>
+<p>Nyisd meg az oldaladat a telefonodon. Ha két ujjal kell széthúznod, hogy elolvasd, vagy nem lehet egy érintéssel hívni a számodat, az érdeklődők egy része itt fordul vissza.</p>
+<h3>2. Már nem azt csinálod, ami rajta van</h3>
+<p>Régi szolgáltatások, elköltözött telephely, volt kollégák képei. Az ügyfél nem tudja, melyik adat igaz, ezért inkább mást hív fel.</p>
+<h3>3. Nem tudsz rajta átírni semmit</h3>
+<p>Ha egy telefonszám cseréjéhez is hetekig kell keresni valakit, az oldal előbb-utóbb elavul.</p>
+<h3>4. Lassan nyílik meg</h3>
+<p>Próbáld ki mobilneten, wifi nélkül. Ha másodpercekig fehér képernyőt látsz, azt az ügyfeled is látja. Pontosabb képet ad a Google ingyenes PageSpeed Insights eszköze.</p>
+<h3>5. Nem frissül alatta a rendszer</h3>
+<p>Az elavult bővítmények és rendszerek könnyebben feltörhetők. Ha évek óta senki nem frissítette, kérdezd meg, lehet-e még, vagy már csak újraépíteni érdemes.</p>
+<h3>6. Nem tudod, hoz-e bármit</h3>
+<p>Ha nincs mérés, nem látod, hányan hívtak vagy kértek ajánlatot az oldalról. Ez egyedül még nem ok a cserére, de amíg nem méred, csak találgatsz.</p>
+
+<h2>Mikor elég javítani?</h2>
+<table>
+<thead><tr><th>Mi a gond?</th><th>Mi segít?</th></tr></thead>
+<tbody>
+<tr><th>Régi adatok, hiányzó szolgáltatás</th><td>Szövegfrissítés, egy-két új aloldal</td></tr>
+<tr><th>Túl nagy képek miatt lassú</th><td>Képek tömörítése, felesleges szkriptek kivétele</td></tr>
+<tr><th>Nehéz ajánlatot kérni</th><td>Rövidebb űrlap, hívható telefonszám</td></tr>
+<tr><th>Nincs mérés</th><td>Mérés beállítása, és pár hónap adatgyűjtés a döntés előtt</td></tr>
+<tr><th>Telefonon széteső, frissíthetetlen oldal</th><td>Általában új oldal, mert a foltozás gyakran több munka, mint az újraépítés</td></tr>
+</tbody>
+</table>
+
+<h2>Mire figyelj, hogy a Google-ben ne vessz el?</h2>
+<p>Egy csere akkor okozhat visszaesést, ha a régi oldalcímek egyszerűen megszűnnek. Ezt meg lehet előzni:</p>
+<ul>
+<li><strong>Készüljön lista a régi címekről.</strong> Minden aloldalé, amelyikre a Google-ből vagy máshonnan érkeznek.</li>
+<li><strong>A megváltozott címek kapjanak átirányítást.</strong> Így a látogató és a kereső is az új oldalra jut, nem hibaüzenetre. Ezt 301-es átirányításnak hívják.</li>
+<li><strong>Ami jól működött, maradjon meg.</strong> Ha egy szövegedre sokan érkeznek, ne töröld, hanem írd át.</li>
+<li><strong>A régi oldalról legyen mentés,</strong> mielőtt lekapcsolják.</li>
+<li><strong>Az új oldal címe kerüljön át</strong> a Google cégprofilodba és a Facebook-oldaladra is.</li>
+</ul>
+<p>Kisebb hullámzás ezek mellett is előfordulhat, amíg a Google újra bejárja az oldalt. Aki azt ígéri, hogy a helyezésed biztosan nem változik, olyat ígér, ami nem rajta múlik.</p>
+
+<h2>Hogyan döntsd el tíz perc alatt?</h2>
+<ol>
+<li>Kérj meg valakit, aki nem ismeri a cégedet, hogy nyissa meg az oldalt a telefonján.</li>
+<li>Fél perc után kérdezd meg, mit csinálsz, hol dolgozol, és hogyan érne el.</li>
+<li>Kérd meg, hogy kérjen ajánlatot, és figyeld, hol akad el.</li>
+</ol>
+<p>Ha mindháromra könnyen megy, javíts, ne cserélj. Ha már az elsőnél bizonytalan, az oldal akadályoz, nem segít.</p>
+
+<h2>Nézd meg egymás mellett a kettőt</h2>
+<p>Könnyebb dönteni, ha látod is az újat. Az <a href="/demo">ingyenes demóhoz</a> add meg a mostani weboldalad címét, és egy napon belül elkészítjük, hogyan nézhetne ki. Ha a régi jobban tetszik, nem fizetsz semmit. Előtte érdemes elolvasni, <a href="/blog/mit-keszits-elo-weboldal-keszites-elott">mit készíts elő egy új oldalhoz</a>.</p>
+`,
+  },
+  {
     slug: "mi-az-a-geo-es-miert-kell-a-weboldaladnak",
+    topic: "keresok",
     title: "Mi az a GEO, és miért kell a weboldaladnak?",
     seoTitle: "Mi az a GEO? AI-keresőkre optimalizálás",
     excerpt:
@@ -74,6 +214,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
   },
   {
     slug: "mennyibe-kerul-egy-weboldal-magyarorszagon",
+    topic: "arak",
     title: "Mennyibe kerül egy weboldal Magyarországon 2026-ban?",
     seoTitle: "Mennyibe kerül egy weboldal 2026-ban?",
     excerpt:
@@ -127,6 +268,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
   },
   {
     slug: "3-napos-weboldal-keszites-hogyan-mukodik",
+    topic: "tervezes",
     title: "3 napos weboldal-készítés: így néz ki a folyamat a gyakorlatban",
     seoTitle: "3 napos weboldalkészítés: így zajlik",
     excerpt:
@@ -175,6 +317,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
   },
   {
     slug: "landing-page-vagy-tobb-oldalas-weboldal-melyiket-valasszam",
+    topic: "tervezes",
     title: "Landing page vagy több oldalas weboldal: melyiket válaszd?",
     seoTitle: "Landing page vagy többoldalas weboldal?",
     excerpt:
@@ -217,6 +360,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
   },
   {
     slug: "seo-optimalizalas-modern-weboldalhoz-tippek",
+    topic: "keresok",
     title: "SEO-alapok céges weboldalhoz: amire tényleg érdemes figyelni",
     seoTitle: "SEO-alapok céges weboldalhoz",
     excerpt:
@@ -262,6 +406,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
   },
   {
     slug: "mobilbarat-weboldal-keszites-mi-a-fontos",
+    topic: "tervezes",
     title: "Mobilbarát weboldal: mitől kérnek ajánlatot telefonról is?",
     seoTitle: "Mobilbarát weboldal: ajánlatkérés telefonról",
     excerpt:
@@ -316,6 +461,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
   },
   {
     slug: "premium-weboldal-keszites-aron-belul",
+    topic: "arak",
     title: "Mitől ér meg egy weboldal annyit, és mit kérdezz az árajánlatban?",
     seoTitle: "Mitől ér meg egy weboldal annyit?",
     excerpt:
@@ -366,6 +512,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
   },
   {
     slug: "weboldal-keszites-budapest-tippek-es-trendek",
+    topic: "keresok",
     title: "Weboldal-készítés budapesti cégeknek: mi működik a helyi piacon?",
     seoTitle: "Weboldalkészítés budapesti cégeknek",
     excerpt:
