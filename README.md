@@ -4,16 +4,16 @@ Modern, gyors, konverzióra optimalizált marketing weboldal a "Weboldal 10 nap 
 
 ## Technológia
 
-- **Next.js 14** (App Router)
+- **Next.js 16** (App Router)
 - **TypeScript**
 - **TailwindCSS**
-- **React 18**
+- **React 19**
 
 ## Telepítés és futtatás
 
 ### Előfeltételek
 
-- Node.js 18+ telepítve
+- Node.js 20.9+ telepítve
 - npm vagy yarn
 
 ### Lépések

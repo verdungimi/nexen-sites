@@ -4,17 +4,9 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   generateEtags: true,
-  // Disable ESLint during build to avoid configuration issues
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   // Disable TypeScript errors during build (they will still show as warnings)
   typescript: {
     ignoreBuildErrors: true,
-  },
-  // Disable static optimization for portfolio page to avoid Convex SSR issues
-  experimental: {
-    missingSuspenseWithCSRBailout: false,
   },
   // /about was replaced by /rolunk; online booking was dropped in favour of calls and call-backs
   async redirects() {
