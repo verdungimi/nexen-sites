@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
-import { buttonClasses } from "@/components/site/Button";
+import { buttonClasses, keepFieldFocus } from "@/components/site/Button";
 import { CONTACT } from "@/lib/site";
 import { trackLead } from "@/lib/track";
 import { suggestEmailDomain, validateContactData } from "@/lib/validation";
@@ -145,7 +145,7 @@ export default function ContactForm() {
         </p>
       )}
 
-      <button type="submit" disabled={status === "sending"} className={buttonClasses("navy", "lg", "w-full")}>
+      <button type="submit" disabled={status === "sending"} onMouseDown={keepFieldFocus} className={buttonClasses("navy", "lg", "w-full")}>
         {status === "sending" ? (
           <>
             <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" />
