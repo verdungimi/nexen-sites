@@ -272,47 +272,58 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
     title: "3 napos weboldal-készítés: így néz ki a folyamat a gyakorlatban",
     seoTitle: "3 napos weboldalkészítés: így zajlik",
     excerpt:
-      "Konzultáció, szerkezet és szöveg, design, első élő változat, jóváhagyás. Megmutatjuk, mi történik a 3 munkanap alatt, és mi kell hozzá tőled.",
+      "Ingyenes demo egy napon belül, szerződés, majd élesítés 3 munkanap alatt. Megmutatjuk, mi történik az egyes lépésekben, és mi kell hozzá tőled.",
     date: "2024-12-15",
+    updated: "2026-12-24",
     keywords: ["3 napos weboldal", "weboldal készítés 3 nap alatt", "weboldal készítés folyamata", "céges weboldal"],
     content: `
-<p>Amikor azt mondjuk, hogy az első működő változatot 3 munkanap alatt látod, sokan gyanakodni kezdenek: ennyi idő alatt csak sablon készülhet. A gyanú érthető, mert egy céges weboldal sok helyen hetekig vagy hónapokig készül. Ebben az írásban megmutatjuk, mi történik pontosan a 3 munkanap alatt, és miért nem a minőségből vesszük el az időt.</p>
+<p>Nálunk a weboldal két szakaszban készül. Először egy napon belül kapsz egy ingyenes demót a saját cégedre. Ha tetszik, szerződünk, és az anyagaid átadása után három munkanapon belül élesítjük a kész oldalt. Azért megy ilyen gyorsan, mert mire a három nap elindul, már láttad, mit kapsz, és minden megvan hozzá.</p>
 
 <h2>Miért tart máshol hetekig?</h2>
 <p>A legtöbb weboldalprojekt nem a munkától lassú, hanem a várakozástól. Hetekig készül a szöveg, mert senki nem felel érte. Napokig áll a design, mert nem dőlt el, mit kell mondania az oldalnak. A megrendelő és a kivitelező e-mailekben egyeztet, és minden kör újabb hetet visz el.</p>
-<p>Mi úgy kerüljük ezt el, hogy a döntéseket előre hozzuk. A konzultáción összegyűjtünk mindent, ami a munkához kell, a szövegeket pedig mi írjuk. Így a 3 munkanap tényleg munkával telik, nem várakozással.</p>
+<p>Mi úgy kerüljük ezt el, hogy a döntéseket előre hozzuk. A demón már látszik az irány, a szövegeket pedig mi írjuk. Így a három munkanap munkával telik, nem várakozással.</p>
 
-<h2>A folyamat lépései</h2>
+<h2>Mi történik a három munkanap előtt?</h2>
 
-<h3>Indulás előtt: konzultáció</h3>
-<p>Online beszélgetünk a cégedről, az ügyfeleidről és arról, mit csinál most a weboldalad, és mit nem. Megnézzük, milyen kérdésekkel keresnek meg a jó ügyfelek, és mi tartja vissza őket az ajánlatkéréstől. Ha kiderül, hogy nem vagyunk jó páros, ezt ott elmondjuk. Ha igen, írásos ajánlatot kapsz a terjedelemről, és megrendeléskor előleget fizetsz.</p>
-<p>A 3 munkanap akkor indul, amikor a konzultáció megvolt, és megérkeztek tőled a szükséges anyagok: a logód, a képeid, ha vannak, és azok a szakmai részletek, amelyeket csak te tudsz.</p>
+<h3>Kitöltöd a kérdéssort</h3>
+<p>Öt koppintós kérdés a cégedről, utána megadod az elérhetőséged. Nagyjából egy perc. Ha van mostani weboldalad vagy Facebook-oldalad, a linkjét is elküldheted.</p>
 
-<h3>1. munkanap: szerkezet és szöveg</h3>
-<p>A konzultáción elhangzottakból megírjuk az oldal szerkezetét és szövegeit. Itt dől el, milyen sorrendben kap választ a látogató a kérdéseire: mit csinálsz, kinek, miben vagy más, miért bízhat benned, és hogyan kérhet ajánlatot. A szöveget a te szakmai nyelveden írjuk, de úgy, hogy egy laikus ügyfél is értse.</p>
+<h3>Egy napon belül megkapod a demót</h3>
+<p>A demo a saját cégedre készül, a te szolgáltatásaiddal. Ingyenes, és semmire nem kötelez.</p>
 
-<h3>2. munkanap: design és fejlesztés</h3>
-<p>A kész szerkezetre megtervezzük és felépítjük az oldalt, a céged arculatához igazítva. A telefonos nézet ugyanannyi figyelmet kap, mint az asztali, mert sok ügyfeled először telefonon találkozik az oldaladdal. Közben arra is figyelünk, hogy az oldal gyorsan betöltsön, és az ajánlatkérés minden képernyőn kényelmes legyen.</p>
+<h3>Megmutatjuk egy rövid online hívásban</h3>
+<p>Végigmegyünk rajta, és elmondod, mi tetszik, min változtatnál. Ha nem tetszik, itt megállunk, és nem fizetsz semmit.</p>
 
-<h3>3. munkanap: első élő változat</h3>
-<p>Megkapod az élő előnézeti linket. Végigkattintod telefonon és gépen, és elmondod, mit módosítsunk. Két javítási kör benne van, így a visszajelzéseid alapján addig finomítjuk a szövegeket és a részleteket, amíg az oldal azt mondja, amit mondania kell.</p>
+<h3>Ha tetszik, szerződünk</h3>
+<p>Írásos szerződést kapsz a pontos tartalommal, amit online írsz alá. Aláíráskor előleget fizetsz, a végszámlát az átadáskor kapod.</p>
 
-<h3>Jóváhagyás, élesítés, végösszeg</h3>
-<p>Amikor elégedett vagy, jóváhagyod az oldalt. Ekkor élesítjük a saját domaineden, és ekkor fizeted ki a végösszeg hátralévő részét. A maradékot tehát olyan munkáért fizeted, amelyet már láttál és elfogadtál. Ha szeretnéd, havi gondozással ezután is mi figyelünk az oldalra.</p>
+<h2>Mi történik a három munkanap alatt?</h2>
+<p>A három munkanap akkor indul, amikor minden anyagod megérkezett: a logód, a képeid, és azok a szakmai részletek, amiket csak te tudsz.</p>
+
+<h3>Szöveg és dizájnterv</h3>
+<p>Megírjuk az oldal szövegeit, és elkészítjük a dizájntervet. Itt dől el, milyen sorrendben kap választ a látogató a kérdéseire: mit csinálsz, kinek, miért bízhat benned, és hogyan kérhet ajánlatot. A tervre két módosítási kör jár.</p>
+
+<h3>Fejlesztés</h3>
+<p>Egyedi kódból megépítjük az oldalt. A telefonos nézet ugyanannyi figyelmet kap, mint az asztali, mert sok ügyfeled először telefonon találkozik az oldaladdal.</p>
+
+<h3>Átnézés és élesítés</h3>
+<p>Végigkattintod a kész oldalt telefonon és gépen, és elmondod, mit módosítsunk. Erre is két módosítási kör jár. Ha rendben van, élesítjük a saját domaineden.</p>
 
 <h2>Mi kell ehhez tőled?</h2>
 <p>A tempó nemcsak rajtunk múlik. Három dolog segít a legtöbbet:</p>
 <ul>
-<li><strong>Az anyagok időben.</strong> A logó, a képek és a szakmai részletek a konzultáció után minél hamarabb érkezzenek meg.</li>
-<li><strong>Összefoglalt visszajelzés.</strong> Az első változatnál őszinte, konkrét észrevételeket kérünk, lehetőleg egy listában, nem napokon át részletekben.</li>
-<li><strong>Egy döntéshozó.</strong> Ha többen szólnak bele egymástól függetlenül, a javítási körök elhúzódnak.</li>
+<li><strong>Az anyagok egyben.</strong> A három munkanap attól számít, hogy minden megérkezett. Hogy mit gyűjts össze, azt <a href="/blog/mit-keszits-elo-weboldal-keszites-elott">ebben a listában</a> találod.</li>
+<li><strong>Gyors, összefoglalt visszajelzés.</strong> Konkrét észrevételeket kérünk, lehetőleg egyetlen listában.</li>
+<li><strong>Egy döntéshozó.</strong> Ha többen szólnak bele egymástól függetlenül, a módosítási körök elhúzódnak.</li>
 </ul>
-<p>Ha ezek megvannak, a 3 munkanap tartható, és a javítási körök sem húzódnak el.</p>
 
-<h2>Mit jelent a 3 munkanap, és mit nem?</h2>
-<p>A 3 munkanap az első működő, élő változatig tart. A javítási körök és az élesítés ezután jönnek, a te visszajelzéseid tempójában. Ha egy projekthez különleges funkció kell, például többnyelvűség vagy egy külső rendszerrel való összekötés, az ütemezést a konzultáción külön megbeszéljük.</p>
+<h2>Mikor tart tovább?</h2>
+<p>Ha az anyagok vagy a válaszaid késnek, a határidő ugyanennyivel kitolódik. Ha különleges funkció kell, például több nyelv vagy egy külső rendszer összekötése, azt a demo utáni hívásban beszéljük meg, és bekerül a szerződésbe.</p>
 
-<p>Ha szeretnéd tudni, hogyan nézne ki mindez a te cégednél, <a href="/demo">kérd az ingyenes demót</a>. Előtte a teljes folyamatot is <a href="/folyamat">végignézheted</a>.</p>
+<h2>Mi van az átadás után?</h2>
+<p>Az átadástól 14 napig díjmentesen javítjuk a hibákat. Ha kéred, utána havi karbantartással is figyelünk az oldalra: frissítés, biztonság, sebesség, kisebb módosítások.</p>
+
+<p>Az első lépés egy perc: <a href="/demo">kérd az ingyenes demót</a>. A teljes menetet a <a href="/folyamat">folyamat oldalon</a> is végignézheted.</p>
 `,
   },
   {
@@ -323,6 +334,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
     excerpt:
       "Egyetlen oldal egyetlen céllal, vagy teljes céges bemutatkozás több aloldallal? Megmutatjuk, mikor melyik hoz több ajánlatkérést.",
     date: "2024-12-10",
+    updated: "2026-12-24",
     keywords: ["landing page", "több oldalas weboldal", "egyoldalas weboldal", "céges weboldal", "weboldal tervezés"],
     content: `
 <p>Egy új weboldalnál az egyik első kérdés, hogy elég-e egyetlen, hosszú oldal, vagy több aloldal kell. A jó válasz nem attól függ, melyik a divatosabb, hanem attól, hogyan dönt az ügyfeled, mielőtt felhív vagy ajánlatot kér.</p>
@@ -353,9 +365,9 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <p>A két megoldás jól kiegészíti egymást. Sok szolgáltató cégnek az a legjobb, ha van egy több oldalas céges weboldala, mellette pedig külön landing oldalak a hirdetett szolgáltatásokhoz. Így a hirdetésből érkező látogató azt látja, amire kattintott, a többiek pedig a teljes bemutatkozást találják.</p>
 
 <h2>Terjedelem és időzítés</h2>
-<p>Egy landing page kisebb terjedelmű, ezért kevesebb szöveget, egyeztetést és javítást igényel. Az első működő változatot mindkét esetben 3 munkanap alatt látod, a több oldalas weboldalnál viszont a konzultáción több döntést kell előre meghozni. Hogy nálad melyik éri meg jobban, azt az ügyfeleid döntési folyamata mondja meg, nem az oldalak száma.</p>
+<p>Egy landing page kisebb terjedelmű, ezért kevesebb szöveget, egyeztetést és javítást igényel. Nálunk mindkettő ingyenes demóval indul, a kész oldalt pedig a szerződés és az anyagaid átadása után 3 munkanapon belül élesítjük. A több oldalas weboldalhoz viszont több anyagot kell összegyűjtened, és több döntést kell előre meghoznod. Hogy nálad melyik éri meg jobban, azt az ügyfeleid döntési folyamata mondja meg, nem az oldalak száma.</p>
 
-<p>Ha nem vagy biztos benne, melyik illik a cégedhez, <a href="/kapcsolat">írd meg, és visszahívunk</a>. A lehetséges terjedelmeket a <a href="/packages">szolgáltatásaink</a> között is áttekintheted.</p>
+<p>Ha nem vagy biztos benne, melyik illik a cégedhez, <a href="/kapcsolat">írd meg, és visszahívunk</a>. A lehetséges terjedelmeket a <a href="/packages">csomagjaink</a> között is áttekintheted.</p>
 `,
   },
   {
@@ -412,6 +424,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
     excerpt:
       "Sok ügyfeled telefonon találkozik először a céged oldalával. Mitől lesz egy weboldal kényelmes mobilon, és miért múlik ezen az ajánlatkérések száma?",
     date: "2024-11-28",
+    updated: "2026-12-24",
     keywords: ["mobilbarát weboldal", "reszponzív weboldal", "mobil optimalizálás", "weboldal készítés"],
     content: `
 <p>Egy leendő ügyfél gyakran munka közben, két hívás között vagy este otthon keres rá a cégedre, és ilyenkor a telefonja van a kezében. Ha az oldalad ott nehezen olvasható, lassan tölt be, vagy nem találja rajta a telefonszámodat, továbblép a következő találatra. A mobilbarát weboldal ezért nem technikai részlet, hanem ügyfélszerzési kérdés.</p>
@@ -445,7 +458,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 <p>Mobilneten minden felesleges nagy kép és külső szkript érezhetően lassít. Az optimalizált képek és a könnyű felépítés itt térülnek meg igazán.</p>
 
 <h2>A telefonos nézet nálunk nem utólagos</h2>
-<p>A telefonos nézetet ugyanolyan gondosan tervezzük, mint az asztalit, és az első élő változatot mindkettőn végignézed. Így már a javítási körök előtt kiderül, ha valami telefonon nem működik jól.</p>
+<p>A telefonos nézetet ugyanolyan gondosan tervezzük, mint az asztalit, és már az ingyenes demót is megnyithatod mindkettőn. Így még a szerződés előtt kiderül, ha valami telefonon nem kényelmes neked.</p>
 
 <h2>Egy gyors önellenőrzés</h2>
 <p>Nyisd meg most a saját oldaladat telefonon, és próbálj ki három dolgot:</p>
@@ -467,6 +480,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
     excerpt:
       "Két weboldal-ajánlat között ritkán a design a valódi különbség. Megmutatjuk, mitől lesz egy weboldal befektetés, és mit kérdezz döntés előtt.",
     date: "2024-11-20",
+    updated: "2026-12-24",
     keywords: ["prémium weboldal", "weboldal árajánlat", "weboldal készítés", "weboldal megtérülése", "céges weboldal"],
     content: `
 <p>Ha két-három ajánlatot kérsz egy weboldalra, jó eséllyel nagyon eltérő összegeket kapsz. Első ránézésre mindegyik ugyanazt ígéri: szép, mobilbarát, keresőbarát oldalt. A különbség a sorok között van, és ezt érdemes előre kibontani. Egy rosszul választott weboldal ugyanis nem a számlán drága, hanem az elmaradt megkeresésekben.</p>
@@ -505,7 +519,8 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 </ul>
 
 <h2>Hogyan adunk mi ajánlatot?</h2>
-<p>Árat nem táblázatból adunk, hanem a konzultáció után, írásos ajánlatban, mert egy bemutatkozó oldal és egy többoldalas céges weboldal terjedelme nagyon eltér. Az ajánlatban szerepel, mit kapsz, mikor, és hogyan fizetsz: megrendeléskor előleget, a végösszeg hátralévő részét pedig akkor, amikor az elkészült oldalt jóváhagytad. Két javítási kör minden esetben benne van.</p>
+<p>Árat nem táblázatból adunk, mert egy bemutatkozó oldal és egy többoldalas céges weboldal terjedelme nagyon eltér. Előbb elkészítjük az ingyenes demót a saját cégedre, és egy rövid online hívásban megmutatjuk. Ha tetszik, utána kapsz írásos ajánlatot a pontos tartalommal és árral.</p>
+<p>Az ajánlatban szerepel, mit kapsz, mikor, és hogyan fizetsz: a szerződés aláírásakor előleget, a végszámlát pedig az átadáskor kapod. Két módosítási kör jár a dizájntervre, és kettő a kész oldalra.</p>
 
 <p>Ha szeretnél ilyen ajánlatot a saját cégedre, <a href="/demo">kérd az ingyenes demót</a>.</p>
 `,
@@ -518,6 +533,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
     excerpt:
       "Nagy verseny, sok hasonló ajánlat, gyorsan döntő ügyfelek. Gyakorlati tanácsok budapesti szolgáltató cégeknek a helyi keresésekhez.",
     date: "2024-11-15",
+    updated: "2026-12-24",
     keywords: ["weboldal készítés Budapest", "helyi SEO", "budapesti cégek weboldala", "Google cégprofil", "céges weboldal"],
     content: `
 <p>Budapesten szinte minden szolgáltatásért tucatnyi cég versenyez ugyanazokért az ügyfelekért. Aki klímaszerelőt, fogorvost vagy könyvelőt keres, pár perc alatt több oldalt is megnyit, és gyorsan dönt: kit hív fel, és melyik oldalt zárja be. Ebben a helyzetben a weboldalnak nem elég léteznie, ki is kell emelkednie.</p>
@@ -548,7 +564,7 @@ const POSTS: Omit<BlogPost, "readMinutes">[] = [
 </ul>
 
 <h2>Budapesti oldalhoz nem kell budapesti stúdió</h2>
-<p>Mi Kecskemétről dolgozunk, de a konzultáció online zajlik, így budapesti cégekkel ugyanúgy dolgozunk, mint az ország bármely más részéről érkezőkkel. A helyi piacot a konzultáción a te ügyfeleiden keresztül ismerjük meg: kik ők, mit keresnek, és mi alapján választanak.</p>
+<p>Mi Kecskemétről dolgozunk, de a demót, a hívást és a szerződést is online intézzük, így budapesti cégekkel ugyanúgy dolgozunk, mint az ország bármely más részén lévőkkel. A helyi piacot a te ügyfeleiden keresztül ismerjük meg, a demóról szóló hívásban: kik ők, mit keresnek, és mi alapján választanak.</p>
 
 <p>Budapesti cégként szeretnéd, hogy az oldalad kiemelkedjen a helyi versenyben? <a href="/demo">Kérd az ingyenes demót</a>, és nézd meg, milyen lehetne a te oldalad.</p>
 `,
